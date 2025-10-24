@@ -1,0 +1,65 @@
+                        /* ESTILO PRINCIPAL*/
+
+* {
+        margin:0; 
+        padding:0;
+        box-sizing:border-box;
+        scroll-behavior:smooth;
+} 
+/* :root { 
+    --header-h: 64px;
+} */
+            /* BODY*/  
+body {
+    line-height:1.6;
+    color:#333;
+    background:#fdfdfd;
+    margin: 0;
+    padding: 0 !important; 
+}
+
+                /* CABECERA Y NAVEGACION */
+header{
+    background: linear-gradient(90deg, #111e2d 0%, #081a36 100%);
+    box-shadow:0 4px 10px rgba(0,0,0,.4);
+    position:sticky; top:0; z-index:1000;
+    border-bottom: solid black 2px;
+}
+.nav-container{
+    max-width:1200px;
+    margin:0 auto;                  /* centrado dentro del header */
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;     /* que inicie a la izquierda */
+    gap:24px;
+    padding:16px 20px;
+
+}
+.nav-container h2{
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
+    color: #eeee;
+    background: linear-gradient(90deg, #eee, #eeee, #eeee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    margin-left: 7%;
+}
+.nav-links{ 
+    list-style:none;
+    display:flex; 
+    gap:22px;
+    margin-left: auto;
+}   
+.nav-links a {
+    color:#eee;
+    text-decoration:none;
+    font-weight:500;
+    transition:.25s;
+}
+.nav-links a:hover{ 
+    color:#d4af37;
+    border-bottom:2px solid #d4af37;
+    padding-bottom:4px
+}
