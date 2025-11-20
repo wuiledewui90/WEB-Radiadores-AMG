@@ -2,294 +2,439 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="keywords" content="ventas de radiadores ,servicio y reparacion de radiadores,radiadores">
-<meta name="author" content="Peralta Aragon Luis Augusto ">
-<link rel="icon" href="" type="image/png"> <!--solicitar icono a la empresa -->
+<title>Radiadores Pro - Venta y Reparación de Radiadores Automotrices</title> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="stylesheet" href="/css/estyle.css">
-<title>Radiadores AMG</title> <!-- actualizacion de nombre de la empresa  -->
+<link rel="stylesheet" href="/css/responsive.css">
 </head>
+
 <body>
 
-<!--  Menu-Navegación -->
+<!--  MENU NAVEGACION  -->
 <header>
-<nav>
     <div class="nav-container">
     <h2>RADIADORES AMG</h2>
-    <ul class="nav-links">
-        <li><a href="/Radiadores-AMG/index.html">Inicio</a></li>
+
+    <!-- Botón Hamburguesa -->
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+    </button>
+
+    <!-- Lista del menú -->
+    <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#productos">Productos</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#contacto">Contacto</a></li>
     </ul>
     </div>
-</nav>
 </header>
 
-<!-- Sección Hero -->
-<section id="inicio">
-    <h2>Expertos en Radiadores Automotrices</h2>
-    <p>Más de 30 años brindando soluciones de calidad en venta y reparación de radiadores</p>
-    <a href="#contacto">Solicitar Cotización</a>
-    <a href="#productos">Ver Productos</a>
-    
-    <div>
-        <div>
-        <h3>30+</h3>
-        <p>Años de Experiencia</p>
-    </div>
-    <div>
-        <h3>15,000+</h3>
-        <p>Clientes Satisfechos</p>
-    </div>
-    <div>
-        <h3>98%</h3>
-        <p>Tasa de Satisfacción</p>
-    </div>
+<!-- SECCIÓN PRINCIPAL (HERO) -->
+<section id="inicio" class="hero">
+    <!-- VIDEO DE FONDO -->
+    <video autoplay muted loop playsinline id="bg-video">
+    <source src="/videos/video-para-empresa.mp4" type="video/mp4">
+    Tu navegador no soporta videos en HTML5.
+    </video>
+
+    <!-- CONTENIDO ENCIMA DEL VIDEO -->
+<div class="hero-content">
+    <h2 class="hero-title">RADIADORES AMG</h2>
+    <h1 class="hero-h1">Líder en ventas, reparaciones y distribución de radiadores de autos.</h1>
+    <div class="hero-buttons">
+        <a href="#contacto" class="btn btn-primary">Solicitar Cotización</a>
+        <a href="#productos" class="btn btn-secondary">Ver Catálogo</a>
 </div>
+    </div>
+</section>
+                        <!-- Sección Servicios -->
+
+                        <section id="servicios" class="amg-services">
+  <header class="amg-services__head">
+    <h2 class="amg-services__title">Servicios</h2>
+    <p class="amg-services__subtitle">
+      Soluciones integrales para tu sistema de enfriamiento: rápidos, precisos y con garantía.
+    </p>
+  </header>
+
+  <div class="amg-services__grid" role="list">
+    <!-- 1. Reparación -->
+    <article class="svc" role="listitem">
+      <button class="svc__card" aria-expanded="false">
+        <span class="svc__icon" aria-hidden="true">
+          <!-- Radiador (SVG) -->
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="10" y="10" width="44" height="34" rx="4"></rect>
+            <path d="M16 18h32M16 26h32M16 34h32M16 42h20" />
+            <circle cx="44" cy="42" r="3" />
+          </svg>
+        </span>
+        <span class="svc__content">
+          <strong class="svc__title">Reparación de Radiadores</strong>
+          <span class="svc__meta">Soldadura aluminio/cobre · Garantía escrita</span>
+        </span>
+        <span class="svc__chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="svc__details" hidden>
+        <p>Detectamos pérdidas, corrosión y obstrucciones. Reparaciones certificadas con prueba de estanqueidad y entrega en 24–48 h según daño.</p>
+        <ul class="svc__list">
+          <li>Prueba hidráulica y presión controlada</li>
+          <li>Soldadura TIG/MIG de alta precisión</li>
+          <li>Pintura protectora y armado final</li>
+        </ul>
+        <a class="svc__cta" href="#contacto">Solicitar diagnóstico</a>
+      </div>
+    </article>
+
+    <!-- 2. Venta -->
+    <article class="svc" role="listitem">
+      <button class="svc__card" aria-expanded="false">
+        <span class="svc__icon" aria-hidden="true">
+          <!-- Caja / stock -->
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 22l24-10 24 10v20L32 52 8 42V22z" />
+            <path d="M32 12v40M8 22l24 10 24-10" />
+          </svg>
+        </span>
+        <span class="svc__content">
+          <strong class="svc__title">Venta de Radiadores Nuevos</strong>
+          <span class="svc__meta">Originales y compatibles · Garantía de fábrica</span>
+        </span>
+        <span class="svc__chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="svc__details" hidden>
+        <p>Stock inmediato para líneas livianas y utilitarios. Asesoría para equivalencias y compatibilidades por modelo/año.</p>
+        <ul class="svc__list">
+          <li>Marcas homologadas</li>
+          <li>Asistencia para instalación</li>
+          <li>Opciones en cuotas</li>
+        </ul>
+        <a class="svc__cta" href="#productos">Ver catálogo</a>
+      </div>
+    </article>
+
+    <!-- 3. Limpieza profunda -->
+    <article class="svc" role="listitem">
+      <button class="svc__card" aria-expanded="false">
+        <span class="svc__icon" aria-hidden="true">
+          <!-- Química / limpieza -->
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10h20M26 10v12l-8 14a10 10 0 0010 14h8a10 10 0 0010-14l-8-14V10" />
+            <path d="M24 40h16M22 46h20" />
+          </svg>
+        </span>
+        <span class="svc__content">
+          <strong class="svc__title">Limpieza Profunda</strong>
+          <span class="svc__meta">Desincrustado químico · Recupera eficiencia</span>
+        </span>
+        <span class="svc__chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="svc__details" hidden>
+        <p>Eliminamos sarro, óxido y lodos del circuito para volver a niveles óptimos de temperatura y caudal.</p>
+        <ul class="svc__list">
+          <li>Flushing de circuito completo</li>
+          <li>Químicos específicos y seguros</li>
+          <li>Reemplazo de refrigerante adecuado</li>
+        </ul>
+        <a class="svc__cta" href="#contacto">Reservar turno</a>
+      </div>
+    </article>
+
+    <!-- 4. Diagnóstico -->
+    <article class="svc" role="listitem">
+      <button class="svc__card" aria-expanded="false">
+        <span class="svc__icon" aria-hidden="true">
+          <!-- Scanner / diagnóstico -->
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="10" y="12" width="44" height="34" rx="4" />
+            <path d="M18 22h10l3 6h10" />
+            <circle cx="46" cy="22" r="2" />
+            <path d="M18 38h28" />
+          </svg>
+        </span>
+        <span class="svc__content">
+          <strong class="svc__title">Diagnóstico Gratuito</strong>
+          <span class="svc__meta">Test de presión · Scanner OBD</span>
+        </span>
+        <span class="svc__chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="svc__details" hidden>
+        <p>Evaluamos fugas, temperatura de operación, activación de electro y estado de mangueras/sellos.</p>
+        <ul class="svc__list">
+          <li>Informe en el acto</li>
+          <li>Plan de acción sugerido</li>
+          <li>Descuento en reparación</li>
+        </ul>
+        <a class="svc__cta" href="#contacto">Quiero mi diagnóstico</a>
+      </div>
+    </article>
+
+    <!-- 5. Servicio Express -->
+    <article class="svc" role="listitem">
+      <button class="svc__card" aria-expanded="false">
+        <span class="svc__icon" aria-hidden="true">
+          <!-- Rayo / express -->
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M34 6L14 36h16l-2 22 22-34H34z" />
+          </svg>
+        </span>
+        <span class="svc__content">
+          <strong class="svc__title">Servicio Express</strong>
+          <span class="svc__meta">Mismo día · Prioridad de taller</span>
+        </span>
+        <span class="svc__chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="svc__details" hidden>
+        <p>Turnos rápidos, piezas listas y equipo dedicado para que vuelvas a la ruta en horas.</p>
+        <ul class="svc__list">
+          <li>Diagnóstico + acción inmediata</li>
+          <li>Comunicación por WhatsApp</li>
+          <li>Garantía oficial</li>
+        </ul>
+        <a class="svc__cta" href="#contacto">Pedir Express</a>
+      </div>
+    </article>
+  </div>
 </section>
 
-<!-- Sección Servicios -->
-<section id="servicios">
-    <h2>Nuestros Servicios</h2>
-    <p>Soluciones completas para el sistema de enfriamiento de tu vehículo</p>
-    
-    <div>
-        <article>
-            <h3>Reparación de Radiadores</h3>
-            <p>Reparamos todo tipo de radiadores con técnicas especializadas y garantía de calidad.</p>
-        </article>
-        
-        <article>
-            <h3>Venta de Radiadores Nuevos</h3>
-            <p>Amplio catálogo de radiadores originales y compatibles para todas las marcas.</p>
-        </article>
-        
-        <article>
-            <h3>Limpieza Profunda</h3>
-            <p>Servicio de limpieza química para restaurar la eficiencia del sistema de enfriamiento.</p>
-        </article>
-        
-        <article>
-        <h3>Diagnóstico Gratuito</h3>
-        <p>Evaluación completa del sistema de enfriamiento sin costo para detectar problemas.</p>
-    </article>
-    
-    <article>
-        <h3>Soldadura Especializada</h3>
-        <p>Soldadura de aluminio y cobre con equipos de última generación.</p>
-    </article>
-    
-    <article>
-        <h3>Servicio Express</h3>
-        <p>Reparaciones urgentes en el mismo día para que no pierdas tiempo.</p> <!--preguntar de esta opcion -->
-    </article>
-    </div>
-</section>
+
 
 <!-- Sección Productos -->
-<section id="productos">
-    <h2>Catálogo de Productos</h2>
-    <p>Radiadores de alta calidad para todo tipo de vehículos</p>
-    
-    <div>
-        <article>
-            <img src="/placeholder.svg?height=300&width=400" alt="Radiador de Aluminio">
-            <h3>Radiador de Aluminio</h3>
-            <p>Alta eficiencia térmica</p>
-            <p>Resistente a la corrosión</p>
-            <p>Garantía de 2 años</p>
-            <p>Desde $2,500 </p>
-            <a href="#contacto">Consultar</a>
-        </article>
-        
-        <article>
-        <img src="/placeholder.svg?height=300&width=400" alt="Radiador de Cobre">
-        <h3>Radiador de Cobre/Bronce</h3>
-        <p>Ideal para autos clásicos</p>
-        <p>Mayor durabilidad</p>
-        <p>Reparable múltiples veces</p>
-        <p>Desde $3,200 </p>
-        <a href="#contacto">Consultar</a>
-    </article>
-    
-    <article>
-        <img src="/placeholder.svg?height=300&width=400" alt="Radiador de Alto Rendimiento">
-        <h3>Alto Rendimiento</h3>
-        <p>Para vehículos deportivos</p>
-        <p>Mayor capacidad de enfriamiento</p>
-        <p>Diseño optimizado</p>
-        <p>Desde $4,500 </p>
-        <a href="#contacto">Consultar</a>
-    </article>
-    
-    <article>
-        <img src="/placeholder.svg?height=300&width=400" alt="Radiador para Camiones">
-        <h3>Radiadores para Camiones</h3>
-        <p>Servicio pesado</p>
-        <p>Extra resistentes</p>
-        <p>Garantía extendida</p>
-        <p>Desde $5,800 </p>
-        <a href="#contacto">Consultar</a>
-    </article>
-</div>
-</section>0
+<section id="productos" class="section products">
+<div class="container">
+    <h2 class="section__title">Catálogo de Productos</h2>
+    <p class="section__subtitle">Radiadores de alta calidad para todo tipo de vehículos</p>
 
-<!-- Sección Nosotros -->
-<section id="nosotros">
-    <h2>Sobre Nosotros</h2>
-    
-    <div>
-        <div>
-            <img src="/placeholder.svg?height=400&width=600" alt="Nuestro Taller">
-            <img src="/placeholder.svg?height=400&width=600" alt="Nuestro Equipo">
-            <img src="/placeholder.svg?height=400&width=600" alt="Nuestros Productos">
-        </div>
-        
-        <div>
-            <h3>Más de 3 Décadas de Experiencia y Calidad</h3>
-            <p>Desde 1990, Radiadores AMG ha sido líder en la venta y reparación de radiadores automotrices en la región. Nuestra trayectoria nos respalda como expertos en sistemas de enfriamiento vehicular.</p><!--modificacion de palabras repetidas y nombre de la empresa  -->
-            
-            <p>Contamos con un equipo de Ingeniero y Personal altamente capacitados con equipos de última generación para garantizar reparaciones de la más alta calidad. Trabajamos con todas las marcas y modelos de vehículos, desde autos compactos hasta camiones, caquinarias de carga pesada.</p>
-            
-            <h4>¿Por qué elegirnos?</h4>
-            <ul>
-                <li>Más de 30 años de experiencia en el rubro</li>
-                <li>Personal certificados y especializados</li>
-                <li>Garantía en todos nuestros trabajos</li>
-                <li>Precios competitivos y justos</li>
-                <li>Atención personalizada y profesional</li>
-                <li>Servicio rápido y eficiente</li>
-        </ul>
-        
-        <p>Nuestra misión es mantener tu vehículo funcionando a la temperatura óptima, brindándote tranquilidad y seguridad en cada viaje.</p>
+    <div class="grid grid--cards">
+    <article class="card product-card">
+        <img class="card__img" src="/placeholder.svg?height=300&width=400" alt="Radiador de Aluminio">
+        <h3 class="card__title">Radiador de Aluminio</h3>
+        <p class="card__bullet">Alta eficiencia térmica</p>
+        <p class="card__bullet">Resistente a la corrosión</p>
+        <p class="card__bullet">Garantía de 2 años</p>
+        <p class="product-card__price">Desde $2,500 MXN</p>
+        <a class="btn btn--primary" href="#contacto">Consultar</a>
+    </article>
+
+    <article class="card product-card">
+        <img class="card__img" src="/placeholder.svg?height=300&width=400" alt="Radiador de Cobre">
+        <h3 class="card__title">Radiador de Cobre/Bronce</h3>
+        <p class="card__bullet">Ideal para autos clásicos</p>
+        <p class="card__bullet">Mayor durabilidad</p>
+        <p class="card__bullet">Reparable múltiples veces</p>
+        <p class="product-card__price">Desde $3,200 MXN</p>
+        <a class="btn btn--primary" href="#contacto">Consultar</a>
+    </article>
+    <article class="card product-card">
+        <img class="card__img" src="/placeholder.svg?height=300&width=400" alt="Radiador de Alto Rendimiento">
+        <h3 class="card__title">Alto Rendimiento</h3>
+        <p class="card__bullet">Para vehículos deportivos</p>
+        <p class="card__bullet">Mayor capacidad de enfriamiento</p>
+        <p class="card__bullet">Diseño optimizado</p>
+        <p class="product-card__price">Desde $4,500 MXN</p>
+        <a class="btn btn--primary" href="#contacto">Consultar</a>
+    </article>
+    <article class="card product-card">
+        <img class="card__img" src="/placeholder.svg?height=300&width=400" alt="Radiador para Camiones">
+        <h3 class="card__title">Radiadores para Camiones</h3>
+        <p class="card__bullet">Servicio pesado</p>
+        <p class="card__bullet">Extra resistentes</p>
+        <p class="card__bullet">Garantía extendida</p>
+        <p class="product-card__price">Desde $5,800 MXN</p>
+        <a class="btn btn--primary" href="#contacto">Consultar</a>
+    </article>
     </div>
 </div>
 </section>
 
-<!-- Sección Contacto -->
-<section id="contacto">
-    <h2>Contáctanos</h2>
-    <p>Estamos listos para atenderte y resolver tus necesidades</p>
+<!-- Sección Nosotros -->
+<section id="nosotros" class="section about">
+<div class="container about__wrap">
     
-    <div>
-        <div>
-            <h3>Información de Contacto</h3>
-            
-            <div>
-                <h4>Dirección</h4>
-                <p>Av. Principal #123, Col. Industrial<br>Ciudad de México, CP 12345</p>
-            </div>
-            
-            <div>
-                <h4>Teléfono</h4>
-                <p>(55) 1234-5678<br>(55) 8765-4321</p>
-            </div>
-            
-            <div>
-                <h4>Email</h4>
-        <p>info@radiadorespro.com<br>ventas@radiadorespro.com</p>
+    <div class="about__gallery">
+    <figure class="about__media about__media--a">
+        <img src="/Img/Empresa/portada1.jpg" alt="Nuestro Taller">
+    </figure>
+    <figure class="about__media about__media--b">
+        <img src="/Img/Empresa/147.jpg" alt="Nuestro Equipo">
+    </figure>
+    <figure class="about__media about__media--c">
+        <img src="/placeholder.svg?height=400&width=600" alt="Nuestros Productos">
+    </figure>
+    </div>
+
+    <div class="about__content">
+    <h2 class="section__title">Sobre Nosotros</h2>
+
+    <h3 class="about__headline">Más de 3 Décadas de Experiencia y Calidad</h3>
+    <p class="about__text">
+        Desde 1990, Radiadores AMG ha sido líder en la venta y reparación de radiadores automotrices en la región.
+        Nuestra trayectoria de más de 30 años nos respalda como expertos en sistemas de enfriamiento vehicular.
+    </p>
+
+    <p class="about__text">
+        Contamos con un equipo de técnicos altamente capacitados y equipos de última generación para garantizar
+        reparaciones de la más alta calidad. Trabajamos con todas las marcas y modelos, desde autos compactos
+        hasta camiones de carga pesada.
+    </p>
+
+    <h4 class="about__sub">¿Por qué elegirnos?</h4>
+    <ul class="about__list">
+        <li>Más de 30 años de experiencia en el rubro</li>
+        <li>Técnicos certificados y especializados</li>
+        <li>Garantía en todos nuestros trabajos</li>
+        <li>Precios competitivos y justos</li>
+        <li>Atención personalizada y profesional</li>
+        <li>Servicio rápido y eficiente</li>
+    </ul>
+
+    <p class="about__text">
+        Nuestra misión es mantener tu vehículo funcionando a la temperatura óptima, brindándote tranquilidad
+        y seguridad en cada viaje.
+    </p>
+    </div>
+
+</div>
+</section>
+
+
+<!-- SECCIÓN CONTACTO -->
+<section id="contacto" class="section contact">
+<div class="container contact__wrap">
+    
+    <!-- Información -->
+    <div class="contact__info">
+    <h2 class="section__title">Contáctanos</h2>
+    <p class="section__subtitle">Estamos listos para atenderte y resolver tus necesidades</p>
+
+    <div class="contact__blocks">
+        <div class="contact__block">
+            <h4>Dirección</h4>
+            <p>Cerro de la Cruz, 810.<br>La Rioja capital.</p>
         </div>
-        
-        <div>
-        <h4>Horario</h4>
-        <p>Lunes a Viernes: 8:00 AM - 7:00 PM<br>Sábados: 9:00 AM - 3:00 PM<br>Domingos: Cerrado</p>
+
+        <div class="contact__block">
+            <h4>Teléfono</h4>
+            <p>380-4524590<br>.....</p>
+        </div>
+
+        <div class="contact__block">
+            <h4>Email</h4>
+            <p>radiadoreamg@gmail.com<br>.........</p>
+        </div>
+
+        <div class="contact__block">
+            <h4>Horario</h4>
+            <p>
+            Lunes a Viernes: 06:00 –14:00<br>
+            Sábados: Cerrado<br>
+            Domingos: Cerrado
+            </p>
+        </div>
         </div>
     </div>
-    
-    <div>
-        <h3>Envíanos un Mensaje</h3>
-        <form>
-        <div>
+
+    <!-- Formulario -->
+    <div class="contact__form">
+        <h3 class="contact__form-title">Envíanos un Mensaje</h3>
+
+        <form action="#" method="post">
+        <div class="form__group">
             <label for="nombre">Nombre Completo</label>
             <input type="text" id="nombre" name="nombre" required>
-            </div>
-            
-        <div>
+        </div>
+
+        <div class="form__group">
             <label for="email">Correo Electrónico</label>
-            <input type="email" id="email" name="email" required>
-            </div>
-            
-        <div>
+            <input type="email" id="email" name="email" >
+        </div>
+
+        <div class="form__group">
             <label for="telefono">Teléfono</label>
             <input type="tel" id="telefono" name="telefono" required>
-            </div>
-            
-            <div>
-                <label for="vehiculo">Marca y Modelo del Vehículo</label>
-                <input type="text" id="vehiculo" name="vehiculo">
-            </div>
-            
-            <div>
+        </div>
+
+        <div class="form__group">
+            <label for="vehiculo">Marca y Modelo del Vehículo</label>
+            <input type="text" id="vehiculo" name="vehiculo">
+        </div>
+
+        <div class="form__group">
             <label for="servicio">Servicio de Interés</label>
             <select id="servicio" name="servicio">
-                <option value="">Selecciona un servicio</option>
-                <option value="reparacion">Reparación de Radiador</option>
-                <option value="venta">Compra de Radiador Nuevo</option>
-                <option value="limpieza">Limpieza Profunda</option>
-                <option value="diagnostico">Diagnóstico</option>
-                <option value="otro">Otro</option>
-            </select>
+            <option value="">Selecciona un servicio</option>
+            <option value="reparacion">Reparación de Radiador</option>
+            <option value="venta">Compra de Radiador Nuevo</option>
+            <option value="limpieza">Limpieza Profunda</option>
+            <option value="diagnostico">Diagnóstico</option>
+            <option value="otro">Otro</option>
+        </select>
         </div>
-        
-        <div>
+
+        <div class="form__group">
             <label for="mensaje">Mensaje</label>
             <textarea id="mensaje" name="mensaje" rows="4"></textarea>
         </div>
-        
-        <button type="submit">Enviar Mensaje</button>
-    </form>
-</div>
+
+        <button type="submit" class="btn btn--primary">Enviar Mensaje</button>
+        </form>
+    </div>
     </div>
 </section>
 
-<!-- Footer -->
-<footer>
-    <div>
-        <div>
-            <h3>RADIADORES AMG</h3> <!--modificacion de nombre de la empresa -->
-            <p>Expertos en sistemas de enfriamiento automotriz desde 1990</p>
-        </div>
-        
-        <div>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+    <div class="footer__brand">
+        <h3>RADIADORES AMG</h3>
+        <p>Expertos en sistemas de enfriamiento automotriz desde 1990</p>
+    </div>
+
+    <div class="footer__col">
         <h4>Enlaces Rápidos</h4>
-        <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#productos">Productos</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-        </ul>
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+    </ul>
     </div>
-    
-    <h4>Servicios</h4>
-    <div>
-        <ul>
-            <li><a href="#servicios">Venta</a></li>
-            <li><a href="#servicios">Limpieza</a></li>
-            <li><a href="#servicios">Diagnóstico</a></li>
-            <li><a href="#servicios">Reparación</a></li>
-        </ul>
+
+    <div class="footer__col">
+        <h4>Servicios</h4>
+    <ul>
+        <li><a href="#servicios">Venta</a></li>
+        <li><a href="#servicios">Limpieza</a></li>
+        <li><a href="#servicios">Diagnóstico</a></li>
+        <li><a href="#servicios">Reparación</a></li>
+    </ul>
     </div>
-    
-    <div>
+
+    <div class="footer__col">
         <h4>Contacto</h4>
         <p>(55) 1234-5678</p>
         <p>info@radiadorespro.com</p>
         <p>Av. Principal #123, CDMX</p>
     </div>
-</div>
+    </div>
 
-<div>
-    <p>&copy; 2025 Radiadores Pro. Todos los derechos reservados.</p>
-    <div>
+    <div class="footer__bottom">
+    <p>&copy; 2025 Radiadores AMG. Todos los derechos reservados.</p>
+    <div class="footer__social">
         <a href="#">Facebook</a>
         <a href="#">Instagram</a>
         <a href="#">WhatsApp</a>
     </div>
-</div>
+    </div>
 </footer>
 
+
+
+<script src="/JS-file/app1.js" defer></script>
+<script src="/JS-file/app.js"></script>
 </body>
 </html>
-<meta charset="UTF-8">

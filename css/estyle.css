@@ -1,15 +1,19 @@
-                        /* ESTILO PRINCIPAL*/
 
+                        /* ESTILO PRINCIPAL*/
+@font-face {
+font-family: logo-radiadores;
+src: url(/fonts/Genflox.ttf);
+}
+@font-face {
+font-family:tittlehero;
+src: url(/fonts/BebasNeue-Regular.otf);
+}
 * {
         margin:0; 
         padding:0;
         box-sizing:border-box;
         scroll-behavior:smooth;
 } 
-/* :root { 
-    --header-h: 64px;
-} */
-            /* BODY*/  
 body {
     line-height:1.6;
     color:#333;
@@ -27,30 +31,30 @@ header{
 }
 .nav-container{
     max-width:1200px;
-    margin:0 auto;                  /* centrado dentro del header */
     width:100%;
     display:flex;
-    align-items:center;
-    justify-content:flex-start;     /* que inicie a la izquierda */
     gap:24px;
-    padding:16px 20px;
-
+    padding:8px 15px;
+    font-size: 1rem;
 }
 .nav-container h2{
-    font-size: 1.8rem;
     letter-spacing: 1.5px;
-    color: #eeee;
-    background: linear-gradient(90deg, #eee, #eeee, #eeee);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 700;
-    margin-left: 7%;
+    margin-left: 30%;
+    color: #eee;
+    white-space: nowrap;
+    padding: 7px 16px;
+    font-size: 2rem;
+    font-family: logo-radiadores;
+    
 }
 .nav-links{ 
     list-style:none;
     display:flex; 
     gap:22px;
-    margin-left: auto;
+    margin-left: 22%;
+    align-items:center;
+    font-size: 1.2rem;
+
 }   
 .nav-links a {
     color:#eee;
@@ -61,5 +65,740 @@ header{
 .nav-links a:hover{ 
     color:#d4af37;
     border-bottom:2px solid #d4af37;
+    border-right:1px solid #d4af37;
+    border-radius: 12px;
     padding-bottom:4px
+}
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.menu-toggle__bar {
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 5px 0;
+  background: #eee;             /* combina con tu nav */
+  transition: transform .3s ease, opacity .3s ease;
+}
+                        /*HERO CON VIDEO DE FONDO*/
+
+
+.hero {
+position: relative;
+width: 100%;
+height: 100vh;
+overflow: hidden;
+
+}
+
+/* VIDEO DE FONDO */
+#bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* CONTENIDO */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  right: 6vw;           /* margen respirable desde el borde derecho */
+  transform: translateY(-50%);
+  max-width: 700px;     /* limita ancho para que no “pegue” al borde */
+  text-align: right;    /* texto alineado a la derecha */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;/* botones y textos se alinean a la derecha */
+  gap: 1.2rem;          /* separación visual elegante */
+  z-index: 2;           /* sobre el video */
+}
+
+/* TIPOGRAFÍA INDUSTRIAL */
+.hero-h1 {
+  margin-left: 12%;
+font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: 1.5px;
+  color: #f4f4f4;
+  text-shadow: 2px 3px 10px rgba(0,0,0,.6);
+}
+
+
+.hero-title {
+  font-family: logo-radiadores;
+  font-size: 3.33rem;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: .8rem;
+  text-shadow: 1px 2px 8px rgba(0,0,0,.45);
+}
+
+/* BOTONES */
+.hero-buttons {
+    padding: 12px 22px;
+    margin-top: 2%;
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end; /* se agrupan a la derecha */
+}
+.btn {
+  padding: 14px 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: #84680e;
+  color: #fff;
+  border-color: #84680e;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: #fff;
+  border-color: #d4af37;
+}
+
+.btn-secondary {
+  background: #84680e;
+  color: #fff;
+  border-color: #84680e;
+}
+
+.btn-secondary:hover {
+background: transparent;
+color: #d4af37;
+}
+/* Animación de fade + slide desde abajo */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de fade + slide desde la izquierda */
+@keyframes fadeLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Aplicación de animaciones */
+.hero-h1 {
+  animation: fadeLeft 1.2s ease-out forwards;
+}
+
+.hero-title {
+animation: fadeUp 1.3s ease-out forwards;
+animation-delay: 0.4s; /* entra después del h1 */
+}
+
+/* Si querés animar los botones también */
+.hero-buttons {
+animation: fadeUp 1.3s ease-out forwards;
+animation-delay: 0.8s;
+opacity: 0; /* se verá recién al terminar */
+}
+
+.hero-h1,
+.hero-title,
+.hero-buttons {
+opacity: 0;
+}
+
+                                  /*SERVICIO*/  
+
+                                    /* =========== Radiadores AMG – Servicios (nuevo) =========== */
+:root{
+  --amg-bg:#0b1118;
+  --amg-bg-2:#141e2b;
+  --amg-card:#111a25cc;
+  --amg-stroke:rgba(255,255,255,.10);
+  --amg-text:#eaf1f7;
+  --amg-muted:#a8b6c6;
+  --amg-red:#b11c1c;
+  --amg-red-2:#ff6b6b;
+  --amg-blue:#0ea5e9;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+
+/* Fondo con “aurora” suave */
+.amg-services{
+  position:relative;
+  isolation:isolate;
+  color:var(--amg-text);
+  background:
+    radial-gradient(1200px 500px at -10% -20%, rgba(14,165,233,.15), transparent 60%),
+    radial-gradient(900px 500px at 110% 0%, rgba(177,28,28,.18), transparent 60%),
+    linear-gradient(180deg,var(--amg-bg) 0%, var(--amg-bg-2) 100%);
+  padding: clamp(48px,6vw,80px) min(5vw,48px);
+}
+
+/* Títulos */
+.amg-services__head{ text-align:center; max-width:900px; margin:0 auto 28px; }
+.amg-services__title{
+  font-family:tittlehero, system-ui, sans-serif;
+  font-size: clamp(1.8rem,4.6vw,2.8rem);
+  text-transform:uppercase; letter-spacing:.06em;
+  background: linear-gradient(90deg,#fff,#cfe0f3);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.amg-services__subtitle{
+  color:var(--amg-muted);
+  margin-top:8px; font-size: clamp(.98rem,1.8vw,1.05rem);
+}
+
+/* Grid */
+.amg-services__grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px,2vw,22px);
+  max-width:1200px; margin: 10px auto 0;
+}
+
+/* Tarjeta compacta */
+.svc{ display:flex; flex-direction:column; }
+
+.svc__card{
+  display:grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  background: var(--amg-card);
+  border:1px solid var(--amg-stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:14px 16px;
+  text-align:left;
+  color:inherit;
+  cursor:pointer;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.svc__card:hover{ transform: translateY(-4px); border-color: color-mix(in srgb, var(--amg-red), #fff 25%); }
+.svc__card[aria-expanded="true"]{ 
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border-color: color-mix(in srgb, var(--amg-red), #fff 20%);
+}
+
+/* Icono en “chip” circular */
+.svc__icon{
+  display:grid; place-items:center;
+  width:44px; height:44px; border-radius:50%;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.15), rgba(255,255,255,.04));
+  color:#fff;
+  position:relative;
+}
+.svc__icon::after{
+  content:""; position:absolute; inset:0;
+  border-radius:50%;
+  border:1px solid var(--amg-stroke);
+}
+
+/* Contenido */
+.svc__content{ display:flex; flex-direction:column; gap:2px; }
+.svc__title{ font-weight:750; font-size:1.02rem; letter-spacing:.01em; }
+.svc__meta{ color:var(--amg-muted); font-size:.9rem; }
+
+/* Flecha */
+.svc__chev{ font-size: 1rem; opacity:.7; transition: transform .25s ease; }
+.svc__card[aria-expanded="true"] .svc__chev{ transform: rotate(180deg); }
+
+/* Panel de detalles */
+.svc__details{
+  overflow:clip;
+  border-left:2px solid color-mix(in srgb, var(--amg-red), #fff 15%);
+  margin-left: 22px;                /* alinea con el chip */
+  padding: 0 0 0 16px;
+  border-radius: 0 0 0 12px;
+  transform-origin: top;
+  animation: svcGrow .28s ease forwards;
+}
+.svc__details p{ color:var(--amg-text); margin: 14px 0 6px; }
+.svc__list{ 
+  margin:0 0 12px; padding:0; list-style:none; 
+  display:grid; gap:8px;
+}
+.svc__list li{
+  display:flex; align-items:center; gap:10px;
+  color:var(--amg-muted); font-size:.95rem;
+}
+.svc__list li::before{
+  content:""; width:8px; height:8px; border-radius:2px;
+  background: linear-gradient(90deg,var(--amg-red),var(--amg-red-2));
+  box-shadow: 0 0 10px rgba(177,28,28,.35);
+}
+
+/* CTA */
+.svc__cta{
+  display:inline-block;
+  margin: 2px 0 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#fff;
+  background: linear-gradient(90deg,var(--amg-red),var(--amg-red-2));
+  border: 1px solid color-mix(in srgb, var(--amg-red), #fff 20%);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 8px 18px rgba(177,28,28,.35);
+}
+.svc__cta:hover{ transform: translateY(-2px); filter: brightness(1.03); }
+
+@keyframes svcGrow{
+  from{ opacity:0; max-height:0; transform: scaleY(.98); }
+  to{ opacity:1; max-height:460px; transform: scaleY(1); }
+}
+
+/* Responsive */
+@media (max-width:560px){
+  .svc__card{ grid-template-columns: 40px 1fr auto; padding:12px 14px; }
+  .svc__title{ font-size:1rem; }
+  .svc__meta{ font-size:.88rem; }
+  .svc__details{ margin-left: 18px; padding-left: 12px; }
+}
+
+/* Accesibilidad / movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  .svc__card, .svc__chev, .svc__details{ transition:none !important; animation:none !important; }
+}
+
+
+/* ===============================
+  Radiadores AMG – Productos
+   =============================== */
+
+/* Paleta base (usa estas vars o las que ya tengas) */
+:root{
+  --amg-bg: #0b1620;
+  --amg-elevated: #0f1f2e;
+  --amg-primary: #113a5c;
+  --amg-primary-700:#0d2d47;
+  --amg-accent: #d9a417;
+  --amg-accent-700:#b78712;
+  --amg-text:#e9eef3;
+  --amg-text-dim:#b8c3cf;
+  --amg-border:#263445;
+  --radius-xl: 18px;
+  --radius-md: 12px;
+  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);
+  --shadow-md: 0 12px 34px rgba(0,0,0,.35);
+  --container: 1200px;
+  --gutter: 24px;
+  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Bebas Neue", var(--font-ui);
+}
+
+/* Estructura de sección */
+.section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
+.container{ width:min(100% - 2*var(--gutter), var(--container)); margin-inline:auto; }
+
+/* Títulos */
+.section__title{
+  font-family: var(--font-display);
+  color:#fff;
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing:.5px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.section__subtitle{
+  color: var(--amg-text-dim);
+  margin: 0 0 28px;
+  max-width: 70ch;
+}
+
+/* Grid de cards */
+.grid{ display:grid; gap: 22px; }
+.grid--cards{
+  grid-template-columns: repeat(12, 1fr);
+}
+@media (max-width: 1199px){ .grid--cards{ grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 767px){ .grid--cards{ grid-template-columns: repeat(4, 1fr); } }
+
+/* Cada card ocupa columnas responsivas (3/4/12) */
+.product-card{ grid-column: span 3; }
+@media (max-width: 1199px){ .product-card{ grid-column: span 4; } }
+@media (max-width: 767px){ .product-card{ grid-column: span 4; } }
+
+/* Card */
+.card{
+  background: linear-gradient(180deg, var(--amg-elevated), #0c1a27);
+  border: 1px solid var(--amg-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
+}
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--amg-accent) 35%, var(--amg-border));
+}
+
+/* Imagen con relación 4:3 y cover */
+.card__img{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius-xl) - 6px);
+  border: 1px solid var(--amg-border);
+  background:#0a141e;
+}
+
+/* Título y bullets */
+.card__title{
+  font-weight: 600;
+  font-size: 1.05rem;
+  color:#fff;
+  margin-top: 2px;
+}
+.card__bullet{
+  position: relative;
+  color: var(--amg-text-dim);
+  padding-left: 18px;
+  margin: 0;
+}
+.card__bullet::before{
+  content:"";
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: var(--amg-accent);
+  box-shadow: 0 0 0 2px rgba(217,164,23,.12);
+}
+
+/* Precio */
+.product-card__price{
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--amg-accent);
+  font-size: 1.05rem;
+}
+
+/* Botón */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  text-decoration:none;
+  gap: .5rem;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
+}
+.btn--primary{
+  background: linear-gradient(180deg, var(--amg-accent), var(--amg-accent-700));
+  color: #0c0c0c;
+}
+.btn--primary:hover{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* Espaciado final para que el botón no quede pegado */
+.product-card .btn{ margin-top: 6px; }
+
+/* Accesibilidad: foco visible */
+.card:focus-within{ outline: 2px solid var(--amg-accent); outline-offset: 2px; }
+.btn:focus{ outline: 2px solid var(--amg-accent); outline-offset: 2px; }
+
+
+
+
+
+              /*Radiadores AMG · Sección Nosotros */
+
+/* Tokens (ajustá si ya tenés :root) */
+:root{
+  --amg-bg: #0b1620;
+  --amg-panel: #0f1f2e;
+  --amg-panel-2: #0c1a27;
+  --amg-border: #253548;
+  --amg-text: #e9eef3;
+  --amg-muted: #b8c3cf;
+  --amg-accent: #d9a417;
+  --amg-accent-700:#b78712;
+
+  --radius-xl: 18px;
+  --radius-md: 12px;
+  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);
+  --shadow-md: 0 14px 40px rgba(0,0,0,.35);
+
+  --container: 1200px;
+  --gutter: 24px;
+
+  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Bebas Neue", var(--font-ui);
+}
+
+/* Base de sección */
+.section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
+.container{ width:min(100% - 2*var(--gutter), var(--container)); margin-inline:auto; }
+
+/* Layout 2 columnas */
+.about__wrap{
+  display:grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+}
+@media (max-width: 960px){
+  .about__wrap{ grid-template-columns: 1fr; }
+}
+
+/* Títulos */
+.section__title{
+  font-family: var(--font-display);
+  color:#fff; letter-spacing:.5px;
+  text-transform: uppercase;
+  font-size: clamp(28px, 3vw, 44px);
+  margin: 0 0 10px;
+}
+.about__headline{
+  margin: 0 0 10px;
+  color:#fff; font-weight:800; font-size: clamp(20px, 2.2vw, 26px);
+}
+.about__sub{
+  margin: 22px 0 10px;
+  color:#fff; font-weight:700; letter-spacing:.2px;
+}
+.about__text{
+  color: var(--amg-muted);
+  margin: 0 0 12px;
+}
+
+/* Lista con bullets “radiador/dorado” */
+.about__list{
+  list-style: none; padding: 0; margin: 0 0 16px;
+  display: grid; gap: 8px;
+}
+.about__list li{
+  position: relative; padding-left: 20px; color: var(--amg-text);
+}
+.about__list li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:9px; height:9px; border-radius:2px;
+  background: var(--amg-accent);
+  box-shadow: 0 0 0 2px rgba(217,164,23,.12);
+}
+
+/* Galería: 3 imágenes con composición */
+.about__gallery{
+  display:grid;
+  grid-template-areas:
+    "a a b"
+    "a a c";
+  gap: 14px;
+}
+.about__media{
+  background: #0a141e;
+  border:1px solid var(--amg-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.about__media--a{ grid-area: a; aspect-ratio: 4 / 3; }
+.about__media--b{ grid-area: b; aspect-ratio: 1 / 1; }
+.about__media--c{ grid-area: c; aspect-ratio: 1 / 1; }
+
+.about__media img{
+  width:100%; height:100%; object-fit: cover; display:block;
+  transform: scale(1.02);
+  transition: transform .45s ease;
+}
+.about__media:hover img{ transform: scale(1.06); }
+
+/* Panel de contenido */
+.about__content{
+  background: linear-gradient(180deg, var(--amg-panel), var(--amg-panel-2));
+  border:1px solid var(--amg-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Accesibilidad y motion */
+.about__content:focus-within{ outline: 2px solid var(--amg-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){
+  .about__media img{ transition: none !important; }
+}
+
+
+
+
+/* ===============================
+Radiadores AMG · Contacto & Footer
+   =============================== */
+
+:root{
+  --amg-bg: #0b1620;
+  --amg-panel: #0f1f2e;
+  --amg-panel-2: #0c1a27;
+  --amg-border: #253548;
+  --amg-text: #e9eef3;
+  --amg-muted: #b8c3cf;
+  --amg-accent: #d9a417;
+  --amg-accent-700:#b78712;
+
+  --radius-xl: 18px;
+  --radius-md: 12px;
+  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);
+  --shadow-md: 0 14px 40px rgba(0,0,0,.35);
+  --container: 1200px;
+  --gutter: 24px;
+
+  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Bebas Neue", var(--font-ui);
+}
+
+/* ===== CONTACTO ===== */
+.section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
+.container{ width:min(100% - 2*var(--gutter), var(--container)); margin-inline:auto; }
+
+.section__title{ font-family: var(--font-display); color:#fff; text-transform: uppercase; letter-spacing:.5px; margin:0 0 10px; font-size:clamp(28px,3vw,44px);}
+.section__subtitle{ color:var(--amg-muted); margin:0 0 28px; }
+
+.contact__wrap{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 5vw, 60px);
+}
+@media (max-width: 960px){
+  .contact__wrap{ grid-template-columns: 1fr; }
+}
+/* Lado izquierdo */
+.contact__info{
+  background: linear-gradient(180deg,var(--amg-panel),var(--amg-panel-2));
+  border:1px solid var(--amg-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px,3vw,28px);
+  box-shadow: var(--shadow-sm);
+}
+.contact__blocks{ display:grid; gap:18px; }
+.contact__block h4{ color:var(--amg-accent); margin:0 0 6px; font-weight:600; }
+.contact__block p{ color:var(--amg-text); margin:0; }
+
+/* Formulario */
+.contact__form{
+  background: linear-gradient(180deg,var(--amg-panel),var(--amg-panel-2));
+  border:1px solid var(--amg-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px,3vw,28px);
+  box-shadow: var(--shadow-sm);
+}
+.contact__form-title{ color:#fff; margin:0 0 16px; font-weight:700; }
+
+.form__group{
+  display:flex; flex-direction:column;
+  margin-bottom: 14px;
+}
+.form__group label{
+  color: var(--amg-muted);
+  font-size:.9rem;
+  margin-bottom:4px;
+}
+input, select, textarea{
+  background:#0a141e;
+  border:1px solid var(--amg-border);
+  border-radius: var(--radius-md);
+  color:var(--amg-text);
+  font-family:var(--font-ui);
+  font-size:.95rem;
+  padding:10px 12px;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+input:focus, select:focus, textarea:focus{
+  border-color: var(--amg-accent);
+  box-shadow:0 0 0 2px rgba(217,164,23,.25);
+  outline:none;
+}
+textarea{ resize: vertical; min-height: 120px; }
+
+/* Botón */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  text-decoration:none; padding:10px 16px; border-radius:999px;
+  font-weight:700; border:none; cursor:pointer;
+  background: linear-gradient(180deg,var(--amg-accent),var(--amg-accent-700));
+  color:#111; transition:transform .1s ease, filter .2s ease;
+}
+.btn:hover{ filter:brightness(1.05); transform:translateY(-1px); }
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#07111b;
+  color:var(--amg-text);
+  padding: clamp(40px,5vw,60px) 0 20px;
+  border-top: 2px solid var(--amg-border);
+}
+.footer__grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+  gap:30px;
+  margin-bottom: 28px;
+}
+.footer__brand h3{
+  font-family:var(--font-display);
+  color:var(--amg-accent);
+  font-size:1.4rem; margin:0 0 6px;
+}
+.footer__col h4{ color:var(--amg-accent); margin:0 0 10px; }
+.footer__col ul{ list-style:none; padding:0; margin:0; display:grid; gap:6px; }
+.footer__col a{ color:var(--amg-text); text-decoration:none; transition:color .2s ease; }
+.footer__col a:hover{ color:var(--amg-accent); }
+
+.footer__bottom{
+  border-top:1px solid var(--amg-border);
+  padding-top:16px;
+  display:flex; flex-wrap:wrap;
+  justify-content: space-between;
+  align-items:center;
+  gap:12px;
+  font-size:.9rem;
+}
+.footer__social a{
+  color:var(--amg-accent);
+  text-decoration:none;
+  margin-left:12px;
+  transition:opacity .2s ease;
+}
+.footer__social a:hover{ opacity:.8; }
+
+@media (max-width:600px){
+  .footer__bottom{ flex-direction:column; text-align:center; }
 }
