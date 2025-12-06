@@ -1,0 +1,205 @@
+/* Responsive Styles */
+
+/* Mostrar botón hamburguesa en móviles */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 0;
+    background: #081a36;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-container h2 {
+    margin-left: 0;
+    font-size: 1.5rem;
+  }
+}
+
+/* Ajustes para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-container h2 {
+    margin-left: 10%;
+    font-size: 1.8rem;
+  }
+
+  .nav-links {
+    margin-left: 10%;
+  }
+}
+
+/* Escritorio grande */
+@media (min-width: 1025px) {
+  .nav-container h2 {
+    margin-left: 30%;
+  }
+
+  .nav-links {
+    margin-left: 22%;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+/* Responsive HERO */
+
+/* Móviles */
+@media (max-width: 768px) {
+  .hero-content {
+    right: 0;
+    left: 0;
+    text-align: center;
+    align-items: center;
+    padding: 0 20px;
+  }
+
+  .hero-h1 {
+    margin-left: 0;
+    font-size: 1rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-h1 {
+    margin-left: 5%;
+    font-size: 1.2rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* Escritorio grande */
+@media (min-width: 1025px) {
+  .hero-h1 {
+    margin-left: 12%;
+    font-size: 34px;
+  }
+
+  .hero-title {
+    font-size: 3.33rem;
+  }
+}
+
+
+
+
+/* Servicios – mobile */
+@media (max-width: 560px) {
+  .svc__card {
+    grid-template-columns: 40px 1fr auto;
+    padding: 12px 14px;
+  }
+
+  .svc__title {
+    font-size: 1rem;
+  }
+
+  .svc__meta {
+    font-size: .88rem;
+  }
+
+  .svc__details {
+    margin-left: 18px;
+    padding-left: 12px;
+  }
+}
+
+/* Accesibilidad / movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .svc__card,
+  .svc__chev,
+  .svc__details {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ===============================
+  Radiadores AMG – Productos (responsive)
+   =============================== */
+
+/* Grid de cards según ancho */
+@media (max-width: 1199px) {
+  .grid--cards {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .product-card {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid--cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .product-card {
+    grid-column: span 4; /* ocupa todo el ancho en móvil */
+  }
+}
+/* ===============================
+Nosotros – responsive
+   =============================== */
+
+@media (max-width: 960px) {
+  .about__wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .about__gallery {
+    order: -1; /* opcional si querés que la galería vaya arriba en mobile */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__media img {
+    transition: none !important;
+  }
+}
+
+/* =========================
+Contacto – responsive
+   ========================= */
+
+@media (max-width: 960px) {
+  .contact__wrap {
+    grid-template-columns: 1fr;
+  }
+}

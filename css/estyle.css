@@ -1,78 +1,142 @@
 
-                        /* ESTILO PRINCIPAL*/
+:root {
+  /* ===== Colores base ===== */
+  --amg-bg: #0b1620;              /* Fondo general oscuro */
+  --amg-bg-2: #141e2b;            /* Fondo secundario / degradados */
+  --amg-panel: #0f1f2e;           /* Paneles, tarjetas, bloques */
+  --amg-panel-2: #0c1a27;         /* Variación profunda para sombras */
+
+  /* ===== Bordes y contenedores ===== */
+  --amg-border: #253548;          /* Borde sutil azul petróleo */
+  --amg-stroke: rgba(255,255,255,.10); /* Línea suave usada en servicios */
+
+  /* ===== Tipografía ===== */
+  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Bebas Neue", var(--font-ui);
+
+  /* ===== Texto ===== */
+  --amg-text: #e9eef3;            /* Texto principal */
+  --amg-text-dim: #b8c3cf;        /* Texto secundario / gris azulado */
+  --amg-muted: #a8b6c6;           /* Texto suavizado (cards, bullets) */
+
+  /* ===== Colores acento ===== */
+  --amg-accent: #d9a417;          /* Dorado AMG */
+  --amg-accent-700: #b78712;      /* Dorado profundo */
+  --amg-blue: #0ea5e9;            /* Azul brillante → usado en iconos */
+  --amg-red: #b11c1c;             /* Rojo AMG servicios */
+  --amg-red-2: #ff6b6b;           /* Rojo claro para degradados */
+
+  /* ===== Tamaños, radios ===== */
+  --radius: 18px;                 /* Valor genérico usado en servicios */
+  --radius-xl: 18px;              /* Tarjetas grandes */
+  --radius-md: 12px;              /* Inputs / formularios */
+
+  /* ===== Sombras ===== */
+  --shadow: 0 10px 30px rgba(0,0,0,.45);        /* Servicios */
+  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);      /* Cards pequeñas */
+  --shadow-md: 0 14px 40px rgba(0,0,0,.35);     /* Hover cards */
+
+  /* ===== Layout ===== */
+  --container: 1200px;
+  --gutter: 24px;
+}
+
+
+
+
 @font-face {
-font-family: logo-radiadores;
-src: url(/fonts/Genflox.ttf);
+  font-family: logo-radiadores;
+  src: url(/fonts/Genflox.ttf);
 }
 @font-face {
-font-family:tittlehero;
-src: url(/fonts/BebasNeue-Regular.otf);
+  font-family: tittlehero;
+  src: url(/fonts/BebasNeue-Regular.otf);
 }
+
+
+
+
+
 * {
-        margin:0; 
-        padding:0;
-        box-sizing:border-box;
-        scroll-behavior:smooth;
-} 
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
 body {
-    line-height:1.6;
-    color:#333;
-    background:#fdfdfd;
-    margin: 0;
-    padding: 0 !important; 
+  line-height: 1.6;
+  color: #333;
+  background: #fdfdfd;
 }
 
-                /* CABECERA Y NAVEGACION */
-header{
-    background: linear-gradient(90deg, #111e2d 0%, #081a36 100%);
-    box-shadow:0 4px 10px rgba(0,0,0,.4);
-    position:sticky; top:0; z-index:1000;
-    border-bottom: solid black 2px;
+header {
+  background: linear-gradient(90deg, #111e2d 0%, #081a36 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid black;
 }
-.nav-container{
-    max-width:1200px;
-    width:100%;
-    display:flex;
-    gap:24px;
-    padding:8px 15px;
-    font-size: 1rem;
-}
-.nav-container h2{
-    letter-spacing: 1.5px;
-    margin-left: 30%;
-    color: #eee;
-    white-space: nowrap;
-    padding: 7px 16px;
-    font-size: 2rem;
-    font-family: logo-radiadores;
-    
-}
-.nav-links{ 
-    list-style:none;
-    display:flex; 
-    gap:22px;
-    margin-left: 22%;
-    align-items:center;
-    font-size: 1.2rem;
 
-}   
+
+
+
+/* Contenedor principal del header */
+.nav-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;                 /* centra el contenido */
+  padding: 3px 8px;
+  font-size: 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo a la izquierda, menú a la derecha */
+  gap: 22px;
+}
+
+/* Título / logo de la marca */
+.nav-container h2 {
+  padding: 7px 16px;
+  font-size: 2rem;
+  font-family: logo-radiadores;
+  letter-spacing: 1.5px;
+  color: #eee;
+  white-space: nowrap;
+}
+
+/* Lista del menú */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  list-style: none;
+  font-size: 1.2rem;
+}
+
+/* Enlaces del menú */
 .nav-links a {
-    color:#eee;
-    text-decoration:none;
-    font-weight:500;
-    transition:.25s;
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .25s, border .25s, padding .25s;
 }
-.nav-links a:hover{ 
-    color:#d4af37;
-    border-bottom:2px solid #d4af37;
-    border-right:1px solid #d4af37;
-    border-radius: 12px;
-    padding-bottom:4px
+
+.nav-links a:hover {
+  color: #d4af37;
+  border-bottom: 2px solid #d4af37;
+  border-right: 1px solid #d4af37;
+  border-radius: 12px;
+  padding-bottom: 4px;
 }
+
+/* Botón hamburguesa (se muestra en responsive) */
 .menu-toggle {
-  display: none;
-  background: transparent;
-  border: 0;
+  display: none;        /* por defecto oculto en escritorio */
+  background: none;
+  border: none;
   padding: 8px;
   cursor: pointer;
 }
@@ -82,56 +146,65 @@ header{
   width: 28px;
   height: 3px;
   margin: 5px 0;
-  background: #eee;             /* combina con tu nav */
+  background: #eee;
   transition: transform .3s ease, opacity .3s ease;
 }
-                        /*HERO CON VIDEO DE FONDO*/
 
+
+
+
+/*   HERO ,VIDEO     */
 
 .hero {
-position: relative;
-width: 100%;
-height: 100vh;
-overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
 
+  display: flex;        /* útil para centrar contenido */
+  align-items: center;
 }
 
 /* VIDEO DE FONDO */
 #bg-video {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   z-index: -1;
 }
 
-/* CONTENIDO */
+/* CONTENIDO DEL HERO */
 .hero-content {
-  position: absolute;
-  top: 50%;
-  right: 6vw;           /* margen respirable desde el borde derecho */
-  transform: translateY(-50%);
-  max-width: 700px;     /* limita ancho para que no “pegue” al borde */
-  text-align: right;    /* texto alineado a la derecha */
+  position: relative;
+  margin-left: auto;    /* empuja el contenido hacia la derecha */
+  margin-right: 6vw;
+  max-width: 700px;
+
+  text-align: right;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;/* botones y textos se alinean a la derecha */
-  gap: 1.2rem;          /* separación visual elegante */
-  z-index: 2;           /* sobre el video */
+  align-items: flex-end;
+  gap: 1.2rem;
+  z-index: 2;
 }
 
 /* TIPOGRAFÍA INDUSTRIAL */
+.hero-h1,
+.hero-title {
+  opacity: 0; /* se setea para la animación */
+}
+
 .hero-h1 {
-  margin-left: 12%;
-font-size: 34px;
+  font-size: 2.125rem;          /* 34px */
   line-height: 1.15;
   letter-spacing: 1.5px;
   color: #f4f4f4;
   text-shadow: 2px 3px 10px rgba(0,0,0,.6);
-}
 
+  animation: fadeLeft 1.2s ease-out forwards;
+}
 
 .hero-title {
   font-family: logo-radiadores;
@@ -141,16 +214,23 @@ font-size: 34px;
   letter-spacing: 1px;
   margin-bottom: .8rem;
   text-shadow: 1px 2px 8px rgba(0,0,0,.45);
+
+  animation: fadeUp 1.3s ease-out forwards;
+  animation-delay: 0.4s; /* entra después del h1 */
 }
 
-/* BOTONES */
+/* BOTONES HERO */
 .hero-buttons {
-    padding: 12px 22px;
-    margin-top: 2%;
+  margin-top: 2rem;
   display: flex;
   gap: 18px;
-  justify-content: flex-end; /* se agrupan a la derecha */
+  justify-content: center;
+
+  animation: fadeUp 1.3s ease-out forwards;
+  animation-delay: 0.8s;
+  opacity: 0;
 }
+
 .btn {
   padding: 14px 34px;
   border-radius: 8px;
@@ -163,92 +243,38 @@ font-size: 34px;
   border: 2px solid transparent;
 }
 
-.btn-primary {
-  background: #84680e;
-  color: #fff;
-  border-color: #84680e;
-}
-
-.btn-primary:hover {
-  background: transparent;
-  color: #fff;
-  border-color: #d4af37;
-}
-
+/* Unificamos estilos de primario y secundario */
+.btn-primary,
 .btn-secondary {
   background: #84680e;
   color: #fff;
   border-color: #84680e;
 }
 
+.btn-primary:hover,
 .btn-secondary:hover {
-background: transparent;
-color: #d4af37;
+  background: transparent;
+  color: #fff;
+  border-color: #d4af37;
 }
+
 /* Animación de fade + slide desde abajo */
 @keyframes fadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 /* Animación de fade + slide desde la izquierda */
 @keyframes fadeLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  0% { opacity: 0; transform: translateX(-60px); }
+  100% { opacity: 1; transform: translateX(0); }
 }
 
-/* Aplicación de animaciones */
-.hero-h1 {
-  animation: fadeLeft 1.2s ease-out forwards;
-}
 
-.hero-title {
-animation: fadeUp 1.3s ease-out forwards;
-animation-delay: 0.4s; /* entra después del h1 */
-}
-
-/* Si querés animar los botones también */
-.hero-buttons {
-animation: fadeUp 1.3s ease-out forwards;
-animation-delay: 0.8s;
-opacity: 0; /* se verá recién al terminar */
-}
-
-.hero-h1,
-.hero-title,
-.hero-buttons {
-opacity: 0;
-}
 
                                   /*SERVICIO*/  
 
-                                    /* =========== Radiadores AMG – Servicios (nuevo) =========== */
-:root{
-  --amg-bg:#0b1118;
-  --amg-bg-2:#141e2b;
-  --amg-card:#111a25cc;
-  --amg-stroke:rgba(255,255,255,.10);
-  --amg-text:#eaf1f7;
-  --amg-muted:#a8b6c6;
-  --amg-red:#b11c1c;
-  --amg-red-2:#ff6b6b;
-  --amg-blue:#0ea5e9;
-  --radius:18px;
-  --shadow:0 10px 30px rgba(0,0,0,.45);
-}
-
+                        
 /* Fondo con “aurora” suave */
 .amg-services{
   position:relative;
@@ -379,79 +405,57 @@ opacity: 0;
   to{ opacity:1; max-height:460px; transform: scaleY(1); }
 }
 
-/* Responsive */
-@media (max-width:560px){
-  .svc__card{ grid-template-columns: 40px 1fr auto; padding:12px 14px; }
-  .svc__title{ font-size:1rem; }
-  .svc__meta{ font-size:.88rem; }
-  .svc__details{ margin-left: 18px; padding-left: 12px; }
-}
-
-/* Accesibilidad / movimiento reducido */
-@media (prefers-reduced-motion: reduce){
-  .svc__card, .svc__chev, .svc__details{ transition:none !important; animation:none !important; }
-}
 
 
-/* ===============================
-  Radiadores AMG – Productos
-   =============================== */
 
-/* Paleta base (usa estas vars o las que ya tengas) */
-:root{
-  --amg-bg: #0b1620;
-  --amg-elevated: #0f1f2e;
-  --amg-primary: #113a5c;
-  --amg-primary-700:#0d2d47;
-  --amg-accent: #d9a417;
-  --amg-accent-700:#b78712;
-  --amg-text:#e9eef3;
-  --amg-text-dim:#b8c3cf;
-  --amg-border:#263445;
-  --radius-xl: 18px;
-  --radius-md: 12px;
-  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);
-  --shadow-md: 0 12px 34px rgba(0,0,0,.35);
-  --container: 1200px;
-  --gutter: 24px;
-  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Bebas Neue", var(--font-ui);
-}
+
+/* Radiadores AMG – Productos */
+
 
 /* Estructura de sección */
-.section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
-.container{ width:min(100% - 2*var(--gutter), var(--container)); margin-inline:auto; }
+.section {
+  padding: clamp(48px, 6vw, 96px) 0;
+  background: linear-gradient(180deg, #0a131b, var(--amg-bg));
+}
+
+.container {
+  width: min( calc(100% - 2 * var(--gutter)), var(--container) );
+  margin-inline: auto;
+}
 
 /* Títulos */
-.section__title{
+.section__title {
   font-family: var(--font-display);
-  color:#fff;
+  color: #fff;
   font-size: clamp(28px, 3vw, 44px);
-  letter-spacing:.5px;
+  letter-spacing: .5px;
   text-transform: uppercase;
   margin: 0 0 8px;
 }
-.section__subtitle{
+
+.section__subtitle {
   color: var(--amg-text-dim);
   margin: 0 0 28px;
   max-width: 70ch;
 }
 
 /* Grid de cards */
-.grid{ display:grid; gap: 22px; }
-.grid--cards{
+.grid {
+  display: grid;
+  gap: 22px;
+}
+
+.grid--cards {
   grid-template-columns: repeat(12, 1fr);
 }
-@media (max-width: 1199px){ .grid--cards{ grid-template-columns: repeat(8, 1fr); } }
-@media (max-width: 767px){ .grid--cards{ grid-template-columns: repeat(4, 1fr); } }
 
 /* Cada card ocupa columnas responsivas (3/4/12) */
-.product-card{ grid-column: span 3; }
-@media (max-width: 1199px){ .product-card{ grid-column: span 4; } }
-@media (max-width: 767px){ .product-card{ grid-column: span 4; } }
+.product-card {
+  grid-column: span 3;
+}
 
 /* Card */
-.card{
+.card {
   background: linear-gradient(180deg, var(--amg-elevated), #0c1a27);
   border: 1px solid var(--amg-border);
   border-radius: var(--radius-xl);
@@ -462,48 +466,52 @@ opacity: 0;
   gap: 10px;
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
 }
-.card:hover{
+
+.card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: color-mix(in srgb, var(--amg-accent) 35%, var(--amg-border));
 }
 
 /* Imagen con relación 4:3 y cover */
-.card__img{
+.card__img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: calc(var(--radius-xl) - 6px);
   border: 1px solid var(--amg-border);
-  background:#0a141e;
+  background: #0a141e;
 }
 
 /* Título y bullets */
-.card__title{
+.card__title {
   font-weight: 600;
   font-size: 1.05rem;
-  color:#fff;
+  color: #fff;
   margin-top: 2px;
 }
-.card__bullet{
+
+.card__bullet {
   position: relative;
   color: var(--amg-text-dim);
   padding-left: 18px;
   margin: 0;
 }
-.card__bullet::before{
-  content:"";
+
+.card__bullet::before {
+  content: "";
   position: absolute;
   left: 0;
   top: .65em;
-  width: 8px; height: 8px;
+  width: 8px;
+  height: 8px;
   border-radius: 2px;
   background: var(--amg-accent);
   box-shadow: 0 0 0 2px rgba(217,164,23,.12);
 }
 
 /* Precio */
-.product-card__price{
+.product-card__price {
   margin-top: 6px;
   font-weight: 700;
   color: var(--amg-accent);
@@ -511,9 +519,11 @@ opacity: 0;
 }
 
 /* Botón */
-.btn{
-  display:inline-flex; align-items:center; justify-content:center;
-  text-decoration:none;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   gap: .5rem;
   padding: 10px 14px;
   border-radius: 999px;
@@ -521,170 +531,167 @@ opacity: 0;
   border: 1px solid transparent;
   transition: background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease;
 }
-.btn--primary{
+
+.btn--primary {
   background: linear-gradient(180deg, var(--amg-accent), var(--amg-accent-700));
   color: #0c0c0c;
 }
-.btn--primary:hover{
+
+.btn--primary:hover {
   filter: brightness(1.05);
   transform: translateY(-1px);
 }
 
 /* Espaciado final para que el botón no quede pegado */
-.product-card .btn{ margin-top: 6px; }
-
-/* Accesibilidad: foco visible */
-.card:focus-within{ outline: 2px solid var(--amg-accent); outline-offset: 2px; }
-.btn:focus{ outline: 2px solid var(--amg-accent); outline-offset: 2px; }
-
-
-
-
-
-              /*Radiadores AMG · Sección Nosotros */
-
-/* Tokens (ajustá si ya tenés :root) */
-:root{
-  --amg-bg: #0b1620;
-  --amg-panel: #0f1f2e;
-  --amg-panel-2: #0c1a27;
-  --amg-border: #253548;
-  --amg-text: #e9eef3;
-  --amg-muted: #b8c3cf;
-  --amg-accent: #d9a417;
-  --amg-accent-700:#b78712;
-
-  --radius-xl: 18px;
-  --radius-md: 12px;
-  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);
-  --shadow-md: 0 14px 40px rgba(0,0,0,.35);
-
-  --container: 1200px;
-  --gutter: 24px;
-
-  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Bebas Neue", var(--font-ui);
+.product-card .btn {
+  margin-top: 6px;
 }
 
-/* Base de sección */
-.section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
-.container{ width:min(100% - 2*var(--gutter), var(--container)); margin-inline:auto; }
+/* Accesibilidad: foco visible */
+.card:focus-within {
+  outline: 2px solid var(--amg-accent);
+  outline-offset: 2px;
+}
+
+.btn:focus {
+  outline: 2px solid var(--amg-accent);
+  outline-offset: 2px;
+}
+
+
+
+
+/*Radiadores AMG · Sección Nosotros*/
 
 /* Layout 2 columnas */
-.about__wrap{
-  display:grid;
+.about__wrap {
+  display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(20px, 3vw, 40px);
   align-items: center;
 }
-@media (max-width: 960px){
-  .about__wrap{ grid-template-columns: 1fr; }
-}
 
 /* Títulos */
-.section__title{
+.section__title {
   font-family: var(--font-display);
-  color:#fff; letter-spacing:.5px;
+  color: #fff;
+  letter-spacing: .5px;
   text-transform: uppercase;
   font-size: clamp(28px, 3vw, 44px);
   margin: 0 0 10px;
 }
-.about__headline{
+
+.about__headline {
   margin: 0 0 10px;
-  color:#fff; font-weight:800; font-size: clamp(20px, 2.2vw, 26px);
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(20px, 2.2vw, 26px);
 }
-.about__sub{
+
+.about__sub {
   margin: 22px 0 10px;
-  color:#fff; font-weight:700; letter-spacing:.2px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .2px;
 }
-.about__text{
+
+.about__text {
   color: var(--amg-muted);
   margin: 0 0 12px;
 }
 
 /* Lista con bullets “radiador/dorado” */
-.about__list{
-  list-style: none; padding: 0; margin: 0 0 16px;
-  display: grid; gap: 8px;
+.about__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
 }
-.about__list li{
-  position: relative; padding-left: 20px; color: var(--amg-text);
+
+.about__list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--amg-text);
 }
-.about__list li::before{
-  content:""; position:absolute; left:0; top:.62em;
-  width:9px; height:9px; border-radius:2px;
+
+.about__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
   background: var(--amg-accent);
   box-shadow: 0 0 0 2px rgba(217,164,23,.12);
 }
 
 /* Galería: 3 imágenes con composición */
-.about__gallery{
-  display:grid;
+.about__gallery {
+  display: grid;
   grid-template-areas:
     "a a b"
     "a a c";
   gap: 14px;
 }
-.about__media{
+
+.about__media {
   background: #0a141e;
-  border:1px solid var(--amg-border);
+  border: 1px solid var(--amg-border);
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
-.about__media--a{ grid-area: a; aspect-ratio: 4 / 3; }
-.about__media--b{ grid-area: b; aspect-ratio: 1 / 1; }
-.about__media--c{ grid-area: c; aspect-ratio: 1 / 1; }
 
-.about__media img{
-  width:100%; height:100%; object-fit: cover; display:block;
+.about__media--a {
+  grid-area: a;
+  aspect-ratio: 4 / 3;
+}
+
+.about__media--b {
+  grid-area: b;
+  aspect-ratio: 1 / 1;
+}
+
+.about__media--c {
+  grid-area: c;
+  aspect-ratio: 1 / 1;
+}
+
+.about__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   transform: scale(1.02);
   transition: transform .45s ease;
 }
-.about__media:hover img{ transform: scale(1.06); }
+
+.about__media:hover img {
+  transform: scale(1.06);
+}
 
 /* Panel de contenido */
-.about__content{
+.about__content {
   background: linear-gradient(180deg, var(--amg-panel), var(--amg-panel-2));
-  border:1px solid var(--amg-border);
+  border: 1px solid var(--amg-border);
   border-radius: var(--radius-xl);
   padding: clamp(18px, 3vw, 28px);
   box-shadow: var(--shadow-sm);
 }
 
-/* Accesibilidad y motion */
-.about__content:focus-within{ outline: 2px solid var(--amg-accent); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce){
-  .about__media img{ transition: none !important; }
+/* Accesibilidad */
+.about__content:focus-within {
+  outline: 2px solid var(--amg-accent);
+  outline-offset: 2px;
 }
-
-
 
 
 /* ===============================
 Radiadores AMG · Contacto & Footer
    =============================== */
 
-:root{
-  --amg-bg: #0b1620;
-  --amg-panel: #0f1f2e;
-  --amg-panel-2: #0c1a27;
-  --amg-border: #253548;
-  --amg-text: #e9eef3;
-  --amg-muted: #b8c3cf;
-  --amg-accent: #d9a417;
-  --amg-accent-700:#b78712;
-
-  --radius-xl: 18px;
-  --radius-md: 12px;
-  --shadow-sm: 0 6px 16px rgba(0,0,0,.25);
-  --shadow-md: 0 14px 40px rgba(0,0,0,.35);
-  --container: 1200px;
-  --gutter: 24px;
-
-  --font-ui: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: "Bebas Neue", var(--font-ui);
-}
 
 /* ===== CONTACTO ===== */
 .section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
