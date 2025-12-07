@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carrito - Radiadores AMG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/carrito.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-badge">
+          <img class="imgLogo" src="/Img/logos-iconos/WhatsApp Image 2025-10-02 at 17.41.08_d208dd35.jpg" alt="">
+        </div>
+        <div>
+          <div class="brand-text-main">Radiadores AMG</div>
+          <div class="brand-text-sub">Radiadores & Distribución</div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-highlight">
+          Envíos a talleres &nbsp;·&nbsp; Garantía industrial
+        </div>
+        <button class="cart-button" id="navCartButton">
+          <!-- Icono carrito SVG -->
+          <svg class="cart-icon" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M6 6h15l-1.5 7.5H8L6 3H3"
+              stroke="#111827"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="19" r="1.3" fill="#111827" />
+            <circle cx="17" cy="19" r="1.3" fill="#111827" />
+          </svg>
+          <span>Carrito</span>
+          <div class="cart-count" id="navCartCount">0</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-kicker">Catálogo oficial</div>
+          <h1 class="hero-title">
+            Kit de radiadores y distribución 
+            <span class="hero-highlight">listos para instalar</span>
+          </h1>
+          <p class="hero-subtitle">
+            Armá tu pedido en segundos. Visualizá el total en tiempo real y
+            envianos el carrito para cotización y coordinación de entrega.
+          </p>
+          <div class="hero-badges">
+            <span class="hero-badge">+30 años en sistemas de enfriamiento</span>
+            <span class="hero-badge">Soporte técnico a talleres</span>
+            <span class="hero-badge">Repuestos seleccionados</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-inner">
+            <div class="hero-visual-bar"></div>
+            <div class="hero-visual-bar"></div>
+            <div class="hero-visual-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTA DE PRODUCTOS -->
+ <div class="products-card">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Seleccioná el repuesto que necesitás</h2>
+      <p class="section-subtitle">
+        Filtrá por tipo de producto o buscá por modelo / código.
+      </p>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters">
+      <select id="filterTipo" class="filter-select">
+        <option value="all">Todos</option>
+        <option value="kit">Kits de distribución</option>
+        <option value="radiador">Radiadores</option>
+      </select>
+
+      <input
+        type="text"
+        id="filterSearch"
+        class="filter-input"
+        placeholder="Buscar por nombre o código..."
+      />
+    </div>
+  </div>
+
+  <div id="productList" class="product-list">
+    <!-- Productos generados por JS -->
+  </div>
+</div>
+
+    </section>
+
+    <!-- CARRITO -->
+    <aside class="cart-card">
+      <div class="cart-header">
+        <div>
+          <div class="cart-title">Resumen de tu pedido</div>
+          <div class="section-subtitle">
+            Carrito listo para enviar a Radiadores AMG.
+          </div>
+        </div>
+        <span class="cart-chip">
+          <span id="cartItemsCount">0</span> ítems
+        </span>
+      </div>
+
+      <div id="cartBody" class="cart-body">
+        <div class="cart-empty">
+          Tu carrito está vacío.<br />
+          Agregá un producto para comenzar el pedido.
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total estimado</span>
+          <span class="cart-total-value" id="cartTotal">$0</span>
+        </div>
+        <div class="mini-saving" id="cartMiniInfo"></div>
+        <p class="cart-note">
+          El total es orientativo. El precio final se confirma al coordinar la
+          venta según stock y condiciones vigentes.
+        </p>
+        <button class="btn-checkout" id="checkoutButton">
+          Generar pedido
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/Js/carrito.js"></script>
+</body>
+</html>

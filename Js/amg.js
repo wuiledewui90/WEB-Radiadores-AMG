@@ -79,3 +79,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     });
 });
+
+//Formulario de Whatsapp 
+
+
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault(); 
+
+    const nombre   = document.getElementById("nombre").value.trim();
+    const email    = document.getElementById("email").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const vehiculo = document.getElementById("vehiculo").value.trim();
+    const servicioSelect = document.getElementById("servicio");
+    const servicioTexto  = servicioSelect.options[servicioSelect.selectedIndex].text;
+    const mensaje = document.getElementById("mensaje").value.trim();
+
+  
+    const numeroWhatsApp = "5493865436422"; 
+
+    const texto = 
+      "📌 Nueva consulta desde la web Radiadores AMG:%0A%0A" +
+      "👤 Nombre: "   + nombre   + "%0A" +
+      "📧 Email: "    + (email || "No informado") + "%0A" +
+      "📞 Teléfono: " + telefono + "%0A" +
+      "🚗 Vehículo: " + (vehiculo || "No informado") + "%0A" +
+      "🛠 Servicio: " + servicioTexto + "%0A%0A" +
+      "💬 Mensaje:%0A" + (mensaje || "Sin mensaje adicional");
+
+    const url = "https://wa.me/" + numeroWhatsApp + "?text=" + texto;
+
+    window.open(url, "_blank");
+  });
+

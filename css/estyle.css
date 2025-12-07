@@ -41,6 +41,32 @@
   --gutter: 24px;
 }
 
+.whatsapp-float{
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 70px;          /* AUMENTADO */
+  height: 70px;         /* AUMENTADO */
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+  z-index: 9999;
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.whatsapp-float:hover{
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+.whatsapp-float svg{
+  width: 28px;
+  height: 28px;
+}
 
 
 
@@ -82,7 +108,11 @@ header {
 
 
 
-/* Contenedor principal del header */
+                                  /* Contenedor principal del header */
+
+
+
+
 .nav-container {
   max-width: 1200px;
   width: 100%;
@@ -153,7 +183,7 @@ header {
 
 
 
-/*   HERO ,VIDEO     */
+                                      /*   HERO ,VIDEO     */
 
 .hero {
   position: relative;
@@ -288,7 +318,7 @@ header {
 }
 
 /* Títulos */
-.amg-services__head{ text-align:center; max-width:900px; margin:0 auto 28px; }
+.amg-services__head{ text-align:center; max-width:900px; margin:0 auto 28px; border-radius: 22px; }
 .amg-services__title{
   font-family:tittlehero, system-ui, sans-serif;
   font-size: clamp(1.8rem,4.6vw,2.8rem);
@@ -298,7 +328,7 @@ header {
 }
 .amg-services__subtitle{
   color:var(--amg-muted);
-  margin-top:8px; font-size: clamp(.98rem,1.8vw,1.05rem);
+  margin-top:8px; font-size: clamp(1.43rem,1.8vw,1.05rem); padding: 15px;
 }
 
 /* Grid */
@@ -409,7 +439,7 @@ header {
 
 
 
-/* Radiadores AMG – Productos */
+                                /* Radiadores AMG – Productos */
 
 
 /* Estructura de sección */
@@ -561,7 +591,11 @@ header {
 
 
 
-/*Radiadores AMG · Sección Nosotros*/
+                                          /* Sección Nosotros*/
+
+
+
+
 
 /* Layout 2 columnas */
 .about__wrap {
@@ -688,12 +722,11 @@ header {
 }
 
 
-/* ===============================
-Radiadores AMG · Contacto & Footer
-   =============================== */
+
+                                      /* ===== CONTACTO ===== */
 
 
-/* ===== CONTACTO ===== */
+
 .section{ padding: clamp(48px, 6vw, 96px) 0; background: linear-gradient(180deg,#0a131b,var(--amg-bg)); }
 .container{ width:min(100% - 2*var(--gutter), var(--container)); margin-inline:auto; }
 
@@ -766,46 +799,117 @@ textarea{ resize: vertical; min-height: 120px; }
 }
 .btn:hover{ filter:brightness(1.05); transform:translateY(-1px); }
 
-/* ===== FOOTER ===== */
+
+
+
+                                          /* ===== FOOTER ===== */
+
 .footer{
-  background:#07111b;
-  color:var(--amg-text);
-  padding: clamp(40px,5vw,60px) 0 20px;
-  border-top: 2px solid var(--amg-border);
+  background: #020509; /* negro profundo */
+  color: var(--amg-text);
+  padding: 20px 0 16px;
+  border-top: 1px solid var(--amg-border);
+  margin-top: 40px;
 }
+
 .footer__grid{
-  display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
-  gap:30px;
-  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  align-items: flex-start;
 }
+
 .footer__brand h3{
-  font-family:var(--font-display);
-  color:var(--amg-accent);
-  font-size:1.4rem; margin:0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: .06em;
+  color: #fff;
+  margin-bottom: 8px;
 }
-.footer__col h4{ color:var(--amg-accent); margin:0 0 10px; }
-.footer__col ul{ list-style:none; padding:0; margin:0; display:grid; gap:6px; }
-.footer__col a{ color:var(--amg-text); text-decoration:none; transition:color .2s ease; }
-.footer__col a:hover{ color:var(--amg-accent); }
 
+.footer__brand p{
+  color: var(--amg-text-dim);
+  max-width: 32rem;
+}
+
+.footer__col h4{
+  font-size: .95rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--amg-accent);
+  margin-bottom: 10px;
+}
+
+.footer__col ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__col li + li{
+  margin-top: 6px;
+}
+
+.footer__col a{
+  color: var(--amg-text-dim);
+  text-decoration: none;
+  font-size: .9rem;
+  transition: color .2s ease;
+}
+
+.footer__col a:hover{
+  color: var(--amg-accent);
+}
+
+/* Línea inferior */
 .footer__bottom{
-  border-top:1px solid var(--amg-border);
-  padding-top:16px;
-  display:flex; flex-wrap:wrap;
-  justify-content: space-between;
-  align-items:center;
-  gap:12px;
-  font-size:.9rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+  margin-top: 28px;
+  padding-top: 2px;
+  align-items: center;
 }
-.footer__social a{
-  color:var(--amg-accent);
-  text-decoration:none;
-  margin-left:12px;
-  transition:opacity .2s ease;
-}
-.footer__social a:hover{ opacity:.8; }
 
-@media (max-width:600px){
-  .footer__bottom{ flex-direction:column; text-align:center; }
+.footer__bottom-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: .85rem;
+  color: var(--amg-text-dim);
 }
+
+/* Iconos sociales */
+.footer__social{
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  gap: 18px;
+  padding-top: 10px;
+}
+
+.footer__social-link{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050910;
+  border: 1px solid rgba(255,255,255,.08);
+  color: #f5f5f5;
+  text-decoration: none;
+  transition: background .25s ease, transform .2s ease, color .25s ease, border-color .25s ease;
+}
+
+.footer__social-link:hover{
+  background: var(--amg-accent);
+  border-color: var(--amg-accent);
+  color: #111;
+  transform: translateY(-1px);
+}
+footer.footer {
+    margin-top: 0 !important;
+    padding-top: 40px;
+}
+
+
