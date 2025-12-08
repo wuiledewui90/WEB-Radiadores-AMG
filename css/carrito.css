@@ -235,7 +235,8 @@ body {
 
 .hero-highlight {
   background: linear-gradient(to right, #fbbf24, #f97316);
-  -webkit-background-clip: text;
+  -webkit-background-clip: text; /* Chrome, Safari */
+  background-clip: text;         /* Estándar */
   color: transparent;
 }
 
@@ -293,7 +294,11 @@ body {
 }
 
 .hero-visual-bar {
-  width: 6px;
+  text-align: center;
+  color: rgb(255, 254, 254);
+  font-size: 23px;
+  border:1px solid black;
+  width: 25px;
   height: 55%;
   border-radius: 999px;
   background: linear-gradient(to bottom, #22c55e, #16a34a, #166534);
@@ -307,19 +312,6 @@ body {
 .hero-visual-bar:nth-child(3) {
   height: 45%;
   background: linear-gradient(to bottom, #38bdf8, #0ea5e9, #0369a1);
-}
-
-@media (max-width: 720px) {
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-visual {
-    align-self: flex-end;
-    width: 180px;
-    height: 100px;
-  }
 }
 
 /* PRODUCTOS */
@@ -347,6 +339,7 @@ body {
 .section-subtitle {
   font-size: 0.8rem;
   color: var(--text-muted);
+  padding: 15px;;
 }
 
 /* FILTROS */

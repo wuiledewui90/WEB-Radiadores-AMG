@@ -14,7 +14,7 @@ Promise.all([
     kits = kits.map(p => ({ ...p, tipo: "kit" }));
     radiadores = radiadores.map(p => ({ ...p, tipo: "radiador" }));
 
-    // Unimos catálogos
+
     products = [...kits, ...radiadores];
 
     renderProducts();
@@ -192,6 +192,7 @@ if (filterSearchEl) {
   filterSearchEl.addEventListener("input", () => {
     filters.search = filterSearchEl.value.trim();
     renderProducts();
+    
   });
 }
 
@@ -299,30 +300,54 @@ function renderCart() {
 
 
 // =========================
-// 6) CHECKOUT
+// 6) CHECKOUT → ENVIAR A WHATSAPP
 // =========================
 
-document.getElementById("checkoutButton").addEventListener("click", () => {
-  const { total, items } = getCartTotals();
+// Reemplazá este número por el tuyo: 54 (país) + código de área + número (sin +, ni 0, ni espacios)
+const WHATSAPP_NUMBER = "5493811234567";
 
-  if (items === 0) {
-    alert("Tu carrito está vacío.");
-    return;
-  }
+const checkoutBtn = document.getElementById("checkoutButton");
 
-  const resumen = [];
-  cart.forEach(({ product, qty }) => {
-    resumen.push(`• ${product.nombre} (Cod: ${product.codigo || "s/c"}) x${qty}`);
+if (checkoutBtn) {
+  checkoutBtn.addEventListener("click", () => {
+    const { total, items } = getCartTotals();
+
+    if (items === 0) {
+      alert("Tu carrito está vacío.");
+      return;
+    }
+
+    // Armamos detalle de ítems
+    let detalle = "";
+    let index = 1;
+
+    cart.forEach(({ product, qty }) => {
+      const nombre = product.nombre || "Producto sin nombre";
+      const codigo = product.codigo || "s/c";
+      const subtotal = product.precio
+        ? currencyFormatter.format(product.precio * qty)
+        : "Consultar";
+
+      detalle += `${index}) ${nombre}\n   Cod: ${codigo}\n   Cantidad: ${qty}\n   Subtotal: ${subtotal}\n\n`;
+      index++;
+    });
+
+    const totalTexto = currencyFormatter.format(total);
+
+const numero = "5493865436422"; // Tu número
+
+const mensaje = `Hola, quiero hacer este pedido desde la web de Radiadores AMG:
+
+${detalle}
+Total estimado: ${totalTexto}
+
+Por favor confirmen stock y formas de pago. Muchas gracias.`;
+
+const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+
+window.open(url, "_blank");
   });
-
-  const mensaje =
-    "Pedido Radiadores AMG%0A%0A" +
-    resumen.join("%0A") +
-    "%0A%0ATotal estimado: " +
-    encodeURIComponent(currencyFormatter.format(total));
-
-  alert("Texto para enviar:\n\n" + decodeURIComponent(mensaje));
-});
+}
 
 
 // =========================

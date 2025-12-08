@@ -37,7 +37,7 @@
 </header>
 
 
-<!-- //////////////////////////////////////////////////////-->
+                                                    <!-- //////////////////////////////////////////////////////-->
 
                                 <!-- SECCIÓN PRINCIPAL (HERO) -->
 
@@ -57,24 +57,61 @@
 
 <a
   href="https://maps.app.goo.gl/Pji5UPnbmQHGQKJ99"
-  class="btn btn-secondary"
+  class="btn-map"
   rel="noopener noreferrer"
-  
 >
-  <svg width="33" height="33" fill="var(--amg-red)" style="margin-right:6px;" viewBox="0 0 16 16" >
-    <path d="M8 0a5.53 5.53 0 0 0-5.5 5.5c0 3.04 2.75 6.32 5.02 8.88a1 1 0 0 0 1.46 0C10.75 11.82 13.5 8.54 13.5 5.5A5.53 5.53 0 0 0 8 0zm0 7.5A2 2 0 1 1 8 3.5a2 2 0 0 1 0 4z"/>
+  <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="margin-right:6px;">
+    <!-- MAPA DOBLADO -->
+    <!-- papel -->
+    <path d="M8 30 L22 24 L38 29 L56 23 L56 50 L40 56 L26 51 L8 57 Z"
+          fill="#f7f7f7" stroke="#d0d0d0" stroke-width="1.2"/>
+
+    <!-- pliegues verticales -->
+    <path d="M22 24 L22 52" stroke="#d0d0d0" stroke-width="1"/>
+    <path d="M38 29 L38 56" stroke="#d0d0d0" stroke-width="1"/>
+
+    <!-- río / avenida azul -->
+    <path d="M10 52 C18 46, 24 46, 32 42
+            C38 40, 44 37, 54 34"
+          fill="none" stroke="#42a5f5" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- calle amarilla -->
+    <path d="M10 48 L24 40 L40 42 L54 30"
+          fill="none" stroke="#ffca28" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- manzanas / plazas verdes -->
+    <rect x="13" y="38" width="6" height="5" fill="#a5d6a7"/>
+    <rect x="27" y="45" width="7" height="5" fill="#a5d6a7"/>
+    <rect x="42" y="37" width="7" height="5" fill="#a5d6a7"/>
+
+    <!-- PIN ROJO -->
+    <path d="M32 6C26.5 6 22 10.5 22 16c0 3.1 1.3 6.3 3.2 9.4
+            1.9 3.1 4.3 5.9 6.1 8
+            1.8-2.1 4.2-4.9 6.1-8C40.7 22.3 42 19.1 42 16
+            42 10.5 37.5 6 32 6z"
+          fill="#e53935"/>
+    <circle cx="32" cy="16" r="4.5" fill="#ffffff"/>
   </svg>
-  COMO LLEGAR
+COMO LLEGAR
 </a>
 
-<a href="#productos" class="btn btn-secondary">VER CATALOGO</a>
+<a target="_blank" href="/carrito/carrito.html" class="btn-amg">
+    <svg class="btn-icon" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6h15l-1.5 7.5H8L6 3H3"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="10" cy="19" r="1.7" fill="currentColor"/>
+        <circle cx="17" cy="19" r="1.7" fill="currentColor"/>
+    </svg>
+    Carrito
+  </a>
 
 </div>
     </div>
 </section>
 
 
-<!-- //////////////////////////////////////////////////////-->
+                                                      <!-- //////////////////////////////////////////////////////-->
 
 
                         <!-- Sección Servicios -->
@@ -170,11 +207,12 @@
       </div>
     </article>
 
-    <!-- 4. Diagnóstico -->
+                                                          <!-- 4. Diagnóstico -->
     <article class="svc" role="listitem">
       <button class="svc__card" aria-expanded="false">
         <span class="svc__icon" aria-hidden="true">
-          <!-- Scanner / diagnóstico -->
+                                          
+                                                      <!-- Scanner / diagnóstico -->
           <svg viewBox="0 0 64 64" width="28" height="28" fill="black" stroke="currentColor" stroke-width="2">
             <rect x="10" y="12" width="44" height="34" rx="4" />
             <path d="M18 22h10l3 6h10" />
@@ -238,7 +276,7 @@
 <section id="productos" class="section products">
 <div class="container">
     <h2 class="section__title">Productos destacados </h2>
-    <p class="section__subtitle">Radiadores de alta calidad para todo tipo de vehículos</p>
+    <p class="section__subtitle">PROMOCION VALIDA HASTA EL 27-12-2025 </p>
 
     <div class="grid grid--cards">
     <article class="card product-card">
@@ -247,7 +285,7 @@
         <p class="card__bullet">VW Polo/ Caddy - Seat Cordobo / Ibiza </p>
         <p class="card__bullet">Codigo = RM3130FA</p>
         <p class="card__bullet">Garantía de 2 años</p>
-        <p class="product-card__price">Desde $130.000 </p>
+        <p class="product-card__price"> <span style="text-decoration:line-through ;">Precio $130.000</span><br> Ahora $97.000  </p>
         <a class="btn btn--primary" href="#contacto">Consultar</a>
     </article>
     
@@ -258,7 +296,7 @@
         <p class="card__bullet">CHEV.CLASSIC 2012-> SPIRIT 1.4</p>
         <p class="card__bullet">Código Altri: 13625.213</p>
         <p class="card__bullet">garantia de 1 años</p>
-        <p class="product-card__price">Desde $95.000</p>
+        <p class="product-card__price"><span style="text-decoration:line-through ;">Precio $117.000</span><br> Ahora $72.000  </p>
         <a class="btn btn--primary" href="#contacto">Consultar</a>
     </article>
     <article class="card product-card">
@@ -267,7 +305,7 @@
         <p class="card__bullet">CITROEN C3/AIRCROSS/PICASSO/ PEUG.208 C/PICO L</p>
         <p class="card__bullet">Código Altri: 10105.450</p>
         <p class="card__bullet">garantia de 1 años</p>
-        <p class="product-card__price">Desde $135.000</p>
+        <p class="product-card__price"><span style="text-decoration:line-through ;">Precio $135.000</span><br> Ahora $98.000  </p>
         <a class="btn btn--primary" href="#contacto">Consultar</a>
     </article>
     <article class="card product-card">
@@ -276,11 +314,16 @@
         <p class="card__bullet">TOYOTA ETIOS N C/A 1.5 AT 17->21 Manual </p>
         <p class="card__bullet">Código Altri: 14544.450</p>
         <p class="card__bullet">garantia de 4 años</p>
-        <p class="product-card__price">Desde $135.000</p>
+        <p class="product-card__price"><span style="text-decoration:line-through ;">Precio $148.000</span><br> Ahora $112.000  </p>
         <a class="btn btn--primary" href="#contacto">Consultar</a>
     </article>
-    </div>
+  
 </div>
+    <div class="btnCompleto">
+      
+      <a target="_blank" class="btn-completo" href="/carrito/carrito.html " >CATALGO COMPLETO</a>
+    </div>
+    </div>
 </section>
 
 
@@ -301,10 +344,10 @@
         <img src="/Img/Empresa/portada1.jpg" alt="Nuestro Taller">
     </figure>
     <figure class="about__media about__media--b">
-        <img src="/Img/Empresa/147.jpg" alt="Nuestro Equipo">
+        <img src="/Img/Empresa/stock.jpg" alt="Nuestro Equipo">
     </figure>
     <figure class="about__media about__media--c">
-        <img src="/placeholder.svg?height=400&width=600" alt="Nuestros Productos">
+        <img src="/Img/Empresa/stock11.jpg" alt="Nuestros Productos">
     </figure>
     </div>
 
@@ -437,17 +480,6 @@
 
                                         <!--WHATSAPP-->
 
-<a
-  href="https://wa.me/5493865436422"
-  class="whatsapp-float"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Contactar por WhatsApp"
->
-  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
-    <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.75 5.57 2.17 7.98L.5 31.5l7.7-2.04C10.48 30.75 13.21 31.5 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm8.93 22.39c-.37 1.03-2.15 1.98-2.97 2.03-.76.05-1.73.07-2.79-.18-4.91-1.17-8.03-5.11-8.28-5.34-.24-.23-1.98-2.64-1.98-5.03 0-2.39 1.25-3.57 1.69-4.06.44-.49.96-.61 1.28-.61.33 0 .64.01.92.02.3.01.7-.11 1.09.83.37.89 1.27 3.09 1.38 3.31.11.22.18.48.03.77-.15.29-.22.47-.43.72-.22.26-.46.58-.66.78-.22.22-.45.46-.19.9.26.44 1.15 1.9 2.47 3.07 1.69 1.51 3.11 1.97 3.55 2.19.44.22.7.18.96-.11.26-.29 1.11-1.3 1.41-1.74.29-.44.59-.37.99-.22.41.15 2.57 1.21 3.01 1.43.44.22.73.33.84.52.11.19.11 1.07-.26 2.1z"/>
-  </svg>
-</a>
 
 
 
@@ -483,9 +515,9 @@
 
     <div class="footer__col">
       <h4>Contacto</h4>
-      <p>(55) 1234-5678</p>
-      <p>info@radiadorespro.com</p>
-      <p>Av. Principal #123, CDMX</p>
+      <p>340-4524590</p>
+      <p>radiadoreamg@gmail.com</p>
+      <p>Calle Cerro de la Cruz, 810 </p>
     </div>
   </div>
 
@@ -522,14 +554,18 @@
 
 
 
-
-
-
-
-
-
-
 <!--///////////////////////////////////////////////////////////////-->
+<a
+  href="https://wa.me/5493865436422"
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp"
+>
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+    <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.75 5.57 2.17 7.98L.5 31.5l7.7-2.04C10.48 30.75 13.21 31.5 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm8.93 22.39c-.37 1.03-2.15 1.98-2.97 2.03-.76.05-1.73.07-2.79-.18-4.91-1.17-8.03-5.11-8.28-5.34-.24-.23-1.98-2.64-1.98-5.03 0-2.39 1.25-3.57 1.69-4.06.44-.49.96-.61 1.28-.61.33 0 .64.01.92.02.3.01.7-.11 1.09.83.37.89 1.27 3.09 1.38 3.31.11.22.18.48.03.77-.15.29-.22.47-.43.72-.22.26-.46.58-.66.78-.22.22-.45.46-.19.9.26.44 1.15 1.9 2.47 3.07 1.69 1.51 3.11 1.97 3.55 2.19.44.22.7.18.96-.11.26-.29 1.11-1.3 1.41-1.74.29-.44.59-.37.99-.22.41.15 2.57 1.21 3.01 1.43.44.22.73.33.84.52.11.19.11 1.07-.26 2.1z"/>
+  </svg>
+</a>
 
 <script src="/Js/amg.js" defer></script>
 

@@ -40,34 +40,12 @@
   --container: 1200px;
   --gutter: 24px;
 }
-
-.whatsapp-float{
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  width: 70px;          /* AUMENTADO */
-  height: 70px;         /* AUMENTADO */
-  border-radius: 50%;
-  background: #25D366;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.35);
-  z-index: 9999;
-  transition: transform .25s ease, filter .25s ease;
+:root {
+  --amg-blue: #517ede;
+  --amg-gold: #d4af37;
+  --amg-gold-soft: #f2c94c;
+  --amg-text-dark: #111111;
 }
-
-.whatsapp-float:hover{
-  transform: scale(1.08);
-  filter: brightness(1.1);
-}
-
-.whatsapp-float svg{
-  width: 28px;
-  height: 28px;
-}
-
 
 
 @font-face {
@@ -78,7 +56,42 @@
   font-family: tittlehero;
   src: url(/fonts/BebasNeue-Regular.otf);
 }
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
 
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  background: #25D366;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.5);
+  z-index: 9999;
+  cursor: pointer;
+
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.07);
+  box-shadow: 0 12px 32px rgba(0,0,0,.6);
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 14px;
+    right: 14px;
+  }
+}
 
 
 
@@ -117,7 +130,7 @@ header {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;                 /* centra el contenido */
-  padding: 3px 8px;
+  padding: 1px 1px;
   font-size: 1rem;
 
   display: flex;
@@ -274,32 +287,120 @@ header {
 }
 
 /* Unificamos estilos de primario y secundario */
-.btn-primary,
-.btn-secondary {
-  background: #84680e;
-  color: #fff;
-  border-color: #84680e;
+
+
+/* BOTÓN "CÓMO LLEGAR" (secundario / bordeado) */
+.btn-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 24px 12px;  /* arriba, lados, abajo */
+
+  text-decoration: none;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  border-radius: 50px;
+  border: 2px solid #b78712;
+
+  background: #0b1b33;
+  color: #eded;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.18s ease;
 }
 
-.btn-primary:hover,
-.btn-secondary:hover {
-  background: transparent;
+.btn-map:hover {
+  background: #b78712;              /* fondo oscuro para contraste */
   color: #fff;
-  border-color: #d4af37;
+  border-color: var(--amg-gold);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  transform: translateY(-1px);
 }
 
-/* Animación de fade + slide desde abajo */
+/* mejor feedback al navegar con teclado */
+.btn-map:focus-visible {
+  outline: 2px solid var(--amg-gold);
+  outline-offset: 3px;
+}
+
+/* Si usás un ícono img/svg dentro del botón */
+.btn-map .btn-icon,
+.btn-map svg {
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+}
+
+/* BOTÓN PRINCIPAL AMG (CTA dorado) */
+
+.btn-amg {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 28px;
+  text-decoration: none;
+
+  background:#0b1b33;
+  color: #eded;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  border-radius: 50px;
+  
+
+  border: 1px solid ;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+  border-color: var(--amg-gold);
+  transition: 0.25s ease;
+}
+
+.btn-amg:hover {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+  background:#b78712;
+  color: #fff;
+  border-color: var(--amg-gold);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  
+}
+
+.btn-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: white;
+}
+
+
+/* Animaciones genéricas para entrar con scroll o al cargar */
 @keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(40px); }
+  0%   { opacity: 0; transform: translateY(40px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Animación de fade + slide desde la izquierda */
 @keyframes fadeLeft {
-  0% { opacity: 0; transform: translateX(-60px); }
+  0%   { opacity: 0; transform: translateX(-60px); }
   100% { opacity: 1; transform: translateX(0); }
 }
 
+/* Clases utilitarias para aplicar las animaciones */
+.fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.fade-left {
+  animation: fadeLeft 0.7s ease forwards;
+}
 
 
                                   /*SERVICIO*/  
@@ -586,6 +687,79 @@ header {
 .btn:focus {
   outline: 2px solid var(--amg-accent);
   outline-offset: 2px;
+}
+
+
+.btnCompleto {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* BOTÓN PREMIUM AMG */
+.btn-completo {
+  background: linear-gradient(135deg, #d4af37, #b6892e);
+  color: #111;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+
+  box-shadow:
+      0 8px 20px rgba(0,0,0,0.35),
+      inset 0 1px 1px rgba(255,255,255,0.45);
+
+  transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      filter 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* EFECTO DE BRILLO */
+.btn-completo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.45),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: 0.6s;
+}
+
+/* HOVER PREMIUM */
+.btn-completo:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+      0 12px 28px rgba(0,0,0,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.6);
+  filter: brightness(1.1);
+}
+
+/* DESLIZA EL BRILLO */
+.btn-completo:hover::before {
+  left: 120%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .btn-completo {
+    padding: 12px 32px;
+    font-size: 0.95rem;
+  }
 }
 
 
