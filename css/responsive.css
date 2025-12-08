@@ -1,32 +1,82 @@
-/* Responsive Styles */
+/* =========================================================
+   BOTÓN FLOTANTE WHATSAPP (GLOBAL)
+   ========================================================= */
 
-/* Mostrar botón hamburguesa en móviles */
-@media (max-width: 768px) {
-  .menu-toggle {
-    display: block;   /* ahora sí aparece */
-  }
+.whatsapp-float {
+  position: fixed !important;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+  z-index: 9999;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
 
-  /* El menú debe estar oculto por defecto */
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    gap: 1rem;
-    background: #0f172a;
-    padding: 1rem;
-    border-radius: 12px;
-    position: absolute;
-    top: 70px;
-    right: 10px;
-    width: 200px;
-  }
+.whatsapp-float svg {
+  display: block;
+}
 
-  /* Cuando está abierto */
-  .nav-links.is-open {
-    display: flex;
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    bottom: 14px;
+    right: 14px;
   }
 }
 
-  .nav-links.show {
+
+/* =========================================================
+   NAVBAR / MENÚ
+   ========================================================= */
+
+/* Mobile / tablets chicas */
+@media (max-width: 768px) {
+  /* Botón hamburguesa visible */
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .menu-toggle__bar {
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin: 5px 0;
+    background: #eee;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+
+  /* Menú desplegable */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    right: 10px;
+    width: 220px;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #0f172a;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    flex-direction: column;
+    gap: 0.9rem;
+    list-style: none;
+    z-index: 50;
+  }
+
+  .nav-links.is-open {
     display: flex;
   }
 
@@ -34,48 +84,44 @@
     margin-left: 0;
     font-size: 1.5rem;
   }
-
-
-/* Ajustes para tablets */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .nav-container h2 {
-    margin-left: 10%;
-    font-size: 1.8rem;
-  }
-
-  .nav-links {
-    margin-left: 10%;
-  }
 }
 
-/* Escritorio grande */
-@media (min-width: 1025px) {
-  .nav-container h2 {
-    margin-left: 30%;
-  }
-
-  .nav-links {
-    margin-left: 22%;
-  }
-
+/* Desktop */
+@media (min-width: 769px) {
   .menu-toggle {
     display: none;
   }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    position: static;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nav-container h2 {
+    margin-left: 0;
+  }
 }
 
 
+/* =========================================================
+   HERO PRINCIPAL
+   ========================================================= */
 
-
-
-
-
-/* Responsive HERO */
-
-/* Móviles */
+/* Mobile */
 @media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.9rem 0.9rem 0.8rem;
+  }
+
   .hero-content {
-    right: 0;
     left: 0;
+    right: 0;
     text-align: center;
     align-items: center;
     padding: 0 20px;
@@ -87,7 +133,12 @@
   }
 
   .hero-title {
-    font-size: 2rem;
+    font-size: 1.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    max-width: 100%;
   }
 
   .hero-buttons {
@@ -100,6 +151,12 @@
     width: 100%;
     text-align: center;
   }
+
+  .hero-visual {
+    width: 190px;
+    height: 110px;
+    margin: 0.8rem auto 0;
+  }
 }
 
 /* Tablets */
@@ -110,26 +167,27 @@
   }
 
   .hero-title {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
   }
 }
 
-/* Escritorio grande */
+/* Desktop grande */
 @media (min-width: 1025px) {
   .hero-h1 {
     margin-left: 12%;
-    font-size: 34px;
+    font-size: 2.1rem;
   }
 
   .hero-title {
-    font-size: 3.33rem;
+    font-size: 3.3rem;
   }
 }
 
 
+/* =========================================================
+   SERVICIOS (cards)
+   ========================================================= */
 
-
-/* Servicios – mobile */
 @media (max-width: 560px) {
   .svc__card {
     grid-template-columns: 40px 1fr auto;
@@ -150,7 +208,7 @@
   }
 }
 
-/* Accesibilidad / movimiento reducido */
+/* Movimiento reducido (accesibilidad) */
 @media (prefers-reduced-motion: reduce) {
   .svc__card,
   .svc__chev,
@@ -160,11 +218,12 @@
   }
 }
 
-/* ===============================
-  Radiadores AMG – Productos (responsive)
-   =============================== */
 
-/* Grid de cards según ancho */
+/* =========================================================
+   PRODUCTOS – GRID / CARDS
+   ========================================================= */
+
+/* Tablets / pantallas medianas */
 @media (max-width: 1199px) {
   .grid--cards {
     grid-template-columns: repeat(8, 1fr);
@@ -175,18 +234,66 @@
   }
 }
 
+/* Mobile */
 @media (max-width: 767px) {
   .grid--cards {
     grid-template-columns: repeat(4, 1fr);
   }
 
   .product-card {
-    grid-column: span 4; /* ocupa todo el ancho en móvil */
+    grid-column: span 4;
+    padding: 0.9rem 0.7rem 0.7rem;
+  }
+
+  .product-name {
+    font-size: 0.85rem;
+    padding-right: 0;
+  }
+
+  .product-price-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Filtros en columna */
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-select,
+  .filter-input {
+    width: 100%;
+    min-width: 0;
   }
 }
-/* ===============================
-Nosotros – responsive
-   =============================== */
+
+/* Ajuste extra para "RADIADOR AMG" en pantallas chicas */
+@media (max-width: 600px) {
+  .product-card {
+    padding-top: 0.9rem;
+  }
+
+  .product-tag {
+    top: 0.4rem;
+    right: 0.45rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.08rem 0.35rem;
+    max-width: 80px;
+    white-space: nowrap;
+  }
+
+  .product-name {
+    padding-right: 0;
+    margin-top: 0.6rem;
+  }
+}
+
+
+/* =========================================================
+   SECCIONES NOSOTROS / CONTACTO
+   ========================================================= */
 
 @media (max-width: 960px) {
   .about__wrap {
@@ -194,57 +301,32 @@ Nosotros – responsive
   }
 
   .about__gallery {
-    order: -1; /* opcional si querés que la galería vaya arriba en mobile */
+    order: -1; /* galería arriba en mobile, si te gusta */
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .about__media img {
-    transition: none !important;
-  }
-}
-
-/* =========================
-Contacto – responsive
-   ========================= */
-
-@media (max-width: 960px) {
   .contact__wrap {
     grid-template-columns: 1fr;
   }
 }
 
 
-@media (max-width:600px){
-  .footer__bottom{ flex-direction:column; text-align:center; }
-}
+/* =========================================================
+   CARRITO / LAYOUT PRINCIPAL
+   ========================================================= */
 
-/* media carrito  */
 @media (max-width: 960px) {
-  /* La grilla ya la cambiás a 1 col, esto la dejamos por las dudas */
   .page {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
 
-  /* El carrito deja de ser sticky en mobile */
   .cart-card {
     position: static;
     top: auto;
   }
-
-  /* HERO en columna en vez de lado a lado */
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hero-visual {
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 0.8rem;
-  }
 }
+
+/* Ajustes mobile extra */
 @media (max-width: 768px) {
   body {
     font-size: 15px;
@@ -260,61 +342,22 @@ Contacto – responsive
   }
 
   .brand-text-sub {
-    display: none; /* oculta el subtítulo largo en nav para que no apretuje todo */
+    display: none;
   }
 
-  .hero {
-    padding: 0.9rem 0.9rem 0.8rem;
-  }
-
-  .hero-title {
-    font-size: 1.2rem;
-  }
-
-  .hero-subtitle {
-    font-size: 0.8rem;
-    max-width: 100%;
-  }
-
-  .hero-visual {
-    width: 190px;
-    height: 110px;
-  }
-
-  /* Filtros ocupan ancho completo y se apilan */
-  .filters {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .filter-select,
-  .filter-input {
-    width: 100%;
-    min-width: 0;
-  }
-
-  /* Tarjetas un poco más compactas */
   .product-card {
     padding: 0.9rem 0.7rem 0.7rem;
   }
-
-  .product-name {
-    font-size: 0.85rem;
-    padding-right: 0;
-  }
-
-  .product-price-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
+
+/* Pantallas muy pequeñas */
 @media (max-width: 480px) {
   .nav-inner {
     padding-inline: 0.6rem;
   }
 
   .cart-body {
-    max-height: 260px; /* evita que el carrito se haga infinito y permita scroll interno */
+    max-height: 260px;
   }
 
   .btn-checkout {
@@ -331,40 +374,13 @@ Contacto – responsive
     padding: 8px 0 10px;
   }
 }
-/* Ajustes para pantallas chicas: que no se rompa "RADIADOR AMG" */
-@media (max-width: 600px) {
-  .product-card {
-    padding-top: 0.9rem;
-  }
 
-  .product-tag {
-    top: 0.4rem;
-    right: 0.45rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    padding: 0.08rem 0.35rem;
-    max-width: 80px;
-    white-space: nowrap;        /* no se parte en dos líneas */
-  }
 
-  /* el nombre ya no necesita reservar tanto espacio a la derecha */
-  .product-name {
-    padding-right: 0;
-    margin-top: 0.6rem;         /* baja un poco para que no choque con el tag */
-  }
-}
+/* =========================================================
+   FOOTER – RESPONSIVE
+   ========================================================= */
 
-/* whatsapp */
-
-@media (max-width: 768px) {
-  .whatsapp-float {
-    right: 12px;
-    bottom: 12px;
-    width: 54px;
-    height: 54px;
-  }
-}
-/* 📱 Móviles pequeños */
+/* Móviles pequeños */
 @media (max-width: 576px) {
   .footer__grid {
     display: flex;
@@ -389,7 +405,7 @@ Contacto – responsive
   }
 }
 
-/* 📲 Tablets */
+/* Tablets */
 @media (min-width: 577px) and (max-width: 992px) {
   .footer__grid {
     display: grid;
@@ -409,7 +425,7 @@ Contacto – responsive
   }
 }
 
-/* 💻 Escritorio grande */
+/* Escritorio grande */
 @media (min-width: 993px) {
   .footer__grid {
     display: grid;
@@ -423,4 +439,3 @@ Contacto – responsive
     align-items: center;
   }
 }
-
