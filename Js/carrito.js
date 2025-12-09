@@ -1,49 +1,16 @@
 // =========================
-// 1) CARGA DE DOS JSON
+// 1) CARGA DE PRODUCTOS (DESDE FIREBASE)
 // =========================
 
+// Este array lo va a llenar firebase-data.js
 let products = [];
 
-Promise.all([
-  fetch("stock_carrito_simplificado.json").then(res => res.json()),
-  fetch("radiadores.json").then(res => res.json())
-])
-.then(([kits, radiadores]) => {
-    
-    // Etiquetamos tipos
-    kits = kits.map(p => ({ ...p, tipo: "kit" }));
-    radiadores = radiadores.map(p => ({ ...p, tipo: "radiador" }));
-
-
-    products = [...kits, ...radiadores];
-
-    renderProducts();
-})
-.catch(err => {
-    console.error("ERROR cargando JSON:", err);
-
-    // Fallback por si falla
-    products = [
-      {
-        id: 1,
-        nombre: "Kit de Distribución Peugeot 206 / 207 1.4",
-        codigo: "97044",
-        precio: 142000,
-        img: "",
-        tipo: "kit"
-      },
-      {
-        id: 2,
-        nombre: "VW Polo/ Caddy - Seat Cordobo / Ibiza",
-        codigo: "RM3130FA",
-        precio: 130000,
-        img: "",
-        tipo: "radiador"
-      }
-    ];
-    
-    renderProducts();
-});
+// firebase-data.js llamará a esta función cuando termine de bajar los datos
+window.initCarrito = function initCarrito(productsFromFirebase) {
+  products = productsFromFirebase || [];
+  console.log("Productos recibidos desde Firebase:", products.length);
+  renderProducts();
+};
 
 
 // =========================
@@ -79,7 +46,7 @@ const filters = {
 };
 
 function getProductTipo(product) {
-  // Utilizar el tipo definido por los JSON
+  // Utilizar el tipo definido por los datos (kit / radiador / repuesto)
   return product.tipo || "kit";
 }
 
@@ -89,6 +56,8 @@ function getProductTipo(product) {
 // =========================
 
 function renderProducts() {
+  if (!productListEl) return;
+
   productListEl.innerHTML = "";
 
   const search = filters.search.toLowerCase();
@@ -116,7 +85,9 @@ function renderProducts() {
 
     const tag = document.createElement("span");
     tag.className = "product-tag";
-    tag.textContent = p.tipo === "radiador" ? "Radiador AMG" : "kit dist. AMG";
+    tag.textContent = p.tipo === "radiador"
+      ? "Radiador AMG"
+      : (p.tipo === "repuesto" ? "Repuesto AMG" : "Kit dist. AMG");
     card.appendChild(tag);
 
     const name = document.createElement("h3");
@@ -161,7 +132,7 @@ function renderProducts() {
     badge.textContent =
       p.tipo === "radiador"
         ? "Línea de radiadores"
-        : "Distribución · Correas";
+        : (p.tipo === "repuesto" ? "Repuestos varios" : "Distribución · Correas");
 
     const btnAdd = document.createElement("button");
     btnAdd.className = "btn-add";
@@ -192,7 +163,6 @@ if (filterSearchEl) {
   filterSearchEl.addEventListener("input", () => {
     filters.search = filterSearchEl.value.trim();
     renderProducts();
-    
   });
 }
 
@@ -334,18 +304,18 @@ if (checkoutBtn) {
 
     const totalTexto = currencyFormatter.format(total);
 
-const numero = "5493865436422"; // Tu número
+    const numero = "5493865436422"; // Tu número
 
-const mensaje = `Hola, quiero hacer este pedido desde la web de Radiadores AMG:
+    const mensaje = `Hola, quiero hacer este pedido desde la web de Radiadores AMG:
 
 ${detalle}
 Total estimado: ${totalTexto}
 
 Por favor confirmen stock y formas de pago. Muchas gracias.`;
 
-const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 
-window.open(url, "_blank");
+    window.open(url, "_blank");
   });
 }
 

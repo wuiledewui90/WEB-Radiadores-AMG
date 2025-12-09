@@ -76,7 +76,7 @@
       </div>
 
       <!-- LISTA DE PRODUCTOS -->
- <div class="products-card">
+<div class="products-card">
   <div class="section-header">
     <div>
       <h2 class="section-title">Seleccioná el repuesto que necesitás</h2>
@@ -88,10 +88,12 @@
     <!-- FILTROS -->
     <div class="filters">
       <select id="filterTipo" class="filter-select">
-        <option value="all">Todos</option>
-        <option value="kit">Kits de distribución</option>
-        <option value="radiador">Radiadores</option>
-      </select>
+      <option value="all">Todos</option>
+      <option value="kit">Kits de distribución</option>
+      <option value="radiador">Radiadores</option>
+      <option value="repuesto">Repuestos</option>
+</select>
+
 
       <input
         type="text"
@@ -147,6 +149,13 @@
     </aside>
   </main>
 
+
+
   <script src="/Js/carrito.js"></script>
+
+
+  <script type="module" src="/Js/firebase-data.js"></script>
+
+  
 </body>
 </html>

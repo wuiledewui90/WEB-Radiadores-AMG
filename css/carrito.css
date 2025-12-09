@@ -227,7 +227,7 @@ body {
 
 .hero-title {
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 300;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 0.3rem;
@@ -236,7 +236,7 @@ body {
 .hero-highlight {
   background: linear-gradient(to right, #fbbf24, #f97316);
   -webkit-background-clip: text; /* Chrome, Safari */
-  background-clip: text;         /* Estándar */
+  background-clip: text;     
   color: transparent;
 }
 
@@ -282,7 +282,7 @@ body {
 }
 
 .hero-visual-inner {
-  width: 80%;
+  width: 100%;
   height: 60%;
   border-radius: 999px;
   border: 2px solid rgba(15, 23, 42, 0.9);
@@ -310,7 +310,7 @@ body {
 }
 
 .hero-visual-bar:nth-child(3) {
-  height: 45%;
+  height: 55%;
   background: linear-gradient(to bottom, #38bdf8, #0ea5e9, #0369a1);
 }
 
