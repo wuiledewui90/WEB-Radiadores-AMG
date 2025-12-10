@@ -1,7 +1,4 @@
-// /Js/firebase-data.js
-// =====================================
-// SOLO DATOS: FIREBASE + FIRESTORE
-// =====================================
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore,

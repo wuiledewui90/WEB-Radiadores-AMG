@@ -80,7 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-//Formulario de Whatsapp 
 
 
   document.getElementById("contactForm").addEventListener("submit", function (e) {
@@ -93,8 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const servicioSelect = document.getElementById("servicio");
     const servicioTexto  = servicioSelect.options[servicioSelect.selectedIndex].text;
     const mensaje = document.getElementById("mensaje").value.trim();
-
-  
     const numeroWhatsApp = "5493865436422"; 
 
     const texto = 
